@@ -120,3 +120,13 @@ details p { color: var(--soft); padding: 0 40px 22px 0; }
   .link { margin-left: 0; }
   .actions { flex-direction: column; align-items: flex-start; gap: 16px; }
 }
+
+/* legal pages */
+.legal h1 { font-size: clamp(32px, 4.4vw, 46px); }
+.legal h2 { font-size: 22px; margin: 40px 0 10px; letter-spacing: -.01em; }
+.legal p, .legal li { color: var(--soft); }
+.legal p + p { margin-top: 12px; }
+.legal .updated { margin-top: 10px; font-size: 15px; }
+.dots li { position: relative; padding-left: 20px; margin-bottom: 8px; }
+.dots li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+.dots + p { margin-top: 12px; }
