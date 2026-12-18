@@ -1,0 +1,35 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "first call then what follows",
+  "theme": "custom",
+  "axes": "light/grotesk-heavy/warm",
+  "hero": "Stage",
+  "nav": "wordmark, four anchors, one action",
+  "footer": "one row light",
+  "imagery": "none, two portrait slots",
+  "photos": [],
+  "entry": "hero",
+  "fingerprint": "asesoria-v3",
+  "sections": [
+   "hero",
+   "paquetes",
+   "proceso",
+   "nosotros",
+   "preguntas",
+   "contactar",
+   "footer"
+  ],
+  "signature": "30 minutos set huge",
+  "waived": [
+   "7b",
+   "77",
+   "78",
+   "42"
+  ],
+  "prompt": "asesoría personal para estudiantes españoles que se mudan a Holanda",
+  "date": "2026-12-18"
+ }
+]
