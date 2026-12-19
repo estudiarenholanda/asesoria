@@ -1,5 +1,5 @@
 /* Hallmark · shape: the route, from first call to arrival · genre: playful · theme: custom · redesign: full · job: book · idea: "a light blue block carries the one promise, then the page walks the route from first call to arrival" · vibe: "Dutch blue and red, heavy tight type"
- * paper: #ffffff · accent: oklch(49% 0.18 24) · display: Gilda Display (closest free match to the owner's reference) · body: Figtree · hero: the whole first screen light blue, edge to edge, the head huge and centred by the owner's request · nav: wordmark, four anchors, one red action · footer: one row, names and three links, light · imagery: none, no photographs by the owner's choice · signature: the headline set huge in the light blue block
+ * paper: #ffffff · accent: oklch(49% 0.18 24) · display: Gilda Display (closest free match to the owner's reference) · body: Figtree · hero: the whole first screen light blue, edge to edge, the head huge and centred by the owner's request · nav: wordmark, four anchors, one red action · footer: one row, names and three links, light · imagery: one blurred street photo behind the hero text, chosen by the owner · signature: the headline set huge in the light blue block
  * axes: light/grotesk-heavy/chromatic-red · posture: Banner · contrast: pass · fold: pass · surface: absolute · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S3 R4 V5 · weakest: S, no photographs of the owners yet; the owners chose no photographs, so the people section is set in type */
 /* Hallmark · waive 7b · paper is #ffffff by the owner's request · the owner asked for true white and no tinted surfaces on this page */
@@ -42,19 +42,21 @@ html { font-size: 93.75%; }
 .text-link:active, .nav a:active, .foot a:active { opacity: 0.7; }
 
 /* hero: the whole first screen in light blue, edge to edge */
-.hero { background: var(--color-paper-2); }
+.hero { position: relative; background: var(--color-ink) url("../assets/portada.jpg") center / cover no-repeat; }
+.hero::before { content: ""; position: absolute; inset: 0; background: color-mix(in oklab, var(--color-ink) 58%, transparent); }
+.hero > * { position: relative; }
+.hero :focus-visible { outline-color: var(--color-on-ink); }
+.hero h1, .hero .lead { color: var(--color-on-ink); }
 .hero-block { position: relative; padding: var(--space-2xl) 0 0; min-height: calc(100svh - 76px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 /* hero drawing: a canal street, line only, in the page's blue and red */
-.hero-art { width: 100%; max-width: 1000px; display: flex; justify-content: center; margin-top: var(--space-lg); --art-ink: var(--color-ink); --art-faint: color-mix(in oklch, var(--color-ink) 35%, transparent); --art-fill: var(--color-paper); --art-red: var(--color-accent); --art-white: var(--color-paper); --art-blue: var(--color-blue); }
-.hero-img { display: block; width: auto; height: clamp(180px, 30svh, 340px); max-width: 100%; }
 .art { display: block; width: 100%; height: auto; }
 .hero-text { position: relative; z-index: var(--z-base); margin-inline: auto; }
 h1 { font-size: clamp(2.125rem, 7vw, 6rem); font-weight: 400; line-height: 0.95; letter-spacing: var(--tracking-display); color: var(--color-ink); margin-inline: auto; }
 .h1-line { display: block; white-space: nowrap; }
 .lead { font-size: var(--text-lead); color: var(--color-ink); margin: var(--space-lg) auto 0; max-width: 40ch; text-wrap: balance; }
 .actions { margin-top: var(--space-lg); }
-.hero .btn { box-shadow: 0 0 0 2px var(--color-ink); }
-.hero-note { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-ink-2); }
+.hero .btn { box-shadow: none; }
+.hero-note { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-on-ink); }
 
 /* sections */
 .section { padding-block: var(--section-gap-s); }
