@@ -307,3 +307,10 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
 .rcard-ic .ic-txt { font-family: var(--font-display); font-size: 17px; fill: var(--color-accent); font-variant-numeric: lining-nums; }
 .rcard-ic text[y="49"] { font-size: 22px; }
 @media (max-width: 40rem) { .rcard-ic { width: 64px; height: 64px; } .rcard-art { padding: var(--space-lg) var(--space-md); } }
+
+/* por qué nosotros: bloque centrado en la página */
+#por-que-nosotros .container > h2, #por-que-nosotros .section-lead { text-align: center; margin-inline: auto; }
+#por-que-nosotros .section-lead { max-width: 46rem; }
+#por-que-nosotros .why { margin-inline: auto; }
+@media (max-width: 40rem) { #por-que-nosotros .container > h2, #por-que-nosotros .section-lead { text-align: left; } }
+@media (min-width: 40.01rem) { #por-que-nosotros .why h3 { font-size: 1.625rem; } }
