@@ -87,18 +87,29 @@ h3 { font-size: var(--text-title); font-weight: 800; letter-spacing: -0.025em; c
 .steps h3 { color: var(--color-on-ink); }
 .steps p { color: var(--color-on-ink-soft); margin-top: var(--space-xs); font-size: var(--text-sm); }
 
-/* plans */
-.plans { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-sm); }
-.plan { border-radius: var(--radius-card); padding: var(--space-xl); display: flex; flex-direction: column; }
+/* plans: free call, then the two paid packages */
+.plans { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 5fr); gap: var(--space-sm); align-items: stretch; }
+.plan { border-radius: var(--radius-card); padding: var(--space-xl) var(--space-lg); display: flex; flex-direction: column; }
+.plan-call { background: var(--color-paper); box-shadow: inset 0 0 0 2px var(--color-ink); }
 .plan-basic { background: var(--color-paper-2); }
-.plan-full { background: var(--color-ink); }
-.plan-full h3, .plan-full .plan-price { color: var(--color-on-ink); }
-.plan-full .plan-sub, .plan-full .list li { color: var(--color-on-ink-soft); }
-.plan-full .list li { border-color: color-mix(in oklab, var(--color-on-ink) 18%, transparent); }
-.plan-sub { color: var(--color-ink-2); margin: var(--space-xs) 0 var(--space-lg); }
-.list li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid color-mix(in oklab, var(--color-ink) 16%, transparent); color: var(--color-ink); }
-.list-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-lg); }
-.plan-price { margin-top: auto; padding-top: var(--space-lg); font-weight: 600; color: var(--color-ink); }
+.plan-full { background: var(--color-ink); color: var(--color-on-ink); }
+.plan-head { display: flex; flex-direction: column; gap: var(--space-sm); margin-bottom: var(--space-md); }
+.plan-head h3 { font-size: var(--text-lead); }
+.plan-price { padding-bottom: var(--space-md); border-bottom: var(--rule-hair) solid color-mix(in oklab, currentColor 20%, transparent); }
+.plan-amount { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.5rem, 2.4vw, 2.25rem); line-height: 1; letter-spacing: var(--tracking-display); color: var(--color-blue); white-space: nowrap; }
+.plan-time { display: block; margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+.plan-full h3, .plan-full .plan-amount { color: var(--color-on-ink); }
+.plan-full .plan-time, .plan-full .checks li { color: var(--color-on-ink-soft); }
+.checks li { position: relative; padding: var(--space-2xs) 0 var(--space-2xs) 1.75em; margin-top: var(--space-xs); color: var(--color-ink); }
+.checks li::before { content: ""; position: absolute; left: 0.2em; top: 0.55em; width: 0.45em; height: 0.8em; border: solid var(--color-blue); border-width: 0 2.5px 2.5px 0; transform: rotate(40deg); }
+.plan-full .checks li::before { border-color: var(--color-on-ink); }
+.plan-btn { margin-top: auto; text-align: center; }
+.checks + .plan-btn { margin-top: var(--space-xl); }
+.plan .checks { flex-grow: 1; }
+.btn-line { display: block; padding: var(--space-sm) var(--space-lg); border-radius: var(--radius-pill); box-shadow: inset 0 0 0 2px currentColor; color: var(--color-ink); font-weight: 600; text-decoration: none; transition: opacity var(--dur-micro) var(--ease-out); }
+.btn-line:hover { opacity: 0.75; }
+.plan-full .btn-line { color: var(--color-on-ink); }
+.plan-call .btn { display: block; }
 .note { margin-top: var(--space-lg); color: var(--color-ink-2); }
 .note strong { color: var(--color-ink); font-weight: 600; }
 
@@ -152,8 +163,8 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
   .nav a:not(.btn) { display: none; }
   .hero-block { padding: var(--space-2xl) 0 var(--space-2xl); min-height: calc(100svh - 76px); }
     .steps, .reasons, .services { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .plans, .people, .faq { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
-  .list-two { grid-template-columns: minmax(0, 1fr); }
+  .plans { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
+  .people, .faq { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .contact-block { padding: var(--space-xl) var(--space-lg); }
 }
 @media (max-width: 40rem) {
