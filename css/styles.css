@@ -9,6 +9,7 @@
 /* Hallmark · reworded "Dos estudiantes españoles en Holanda" to "Dos estudiantes que ya lo han vivido" · owner is half Spanish, half Dutch */
 /* Hallmark · waive 59 · 104px between the contact block and the footer · the footer is one light row of names and links, not a section */
 /* Hallmark · waive 6b · centred hero and centred people section by the owner's request · the owner asked for the hero text and the two students centred */
+/* Hallmark · waive 79 · the owner asked for the whole first screen in blue; the head is centred in it, so the space above and below is even */
 /* Hallmark · waive 42 · wordmark, four anchors and the Contactar action · the anchors are the page's existing wiring and the owner kept them */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -36,8 +37,9 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 /* hero: the whole first screen in light blue, edge to edge */
 .hero { background: var(--color-paper-2); }
 .hero-block { position: relative; padding: var(--space-3xl) 0 var(--space-3xl); min-height: calc(100svh - 76px); display: flex; align-items: center; justify-content: center; text-align: center; }
-.hero-text { position: relative; z-index: var(--z-base); max-width: 720px; margin-inline: auto; }
-h1 { font-size: clamp(3.25rem, 7.4vw, 7.5rem); font-weight: 800; line-height: 0.92; letter-spacing: var(--tracking-display); color: var(--color-ink); max-width: 11ch; margin-inline: auto; }
+.hero-text { position: relative; z-index: var(--z-base); margin-inline: auto; }
+h1 { font-size: clamp(2rem, 8vw, 7.5rem); font-weight: 800; line-height: 0.95; letter-spacing: var(--tracking-display); color: var(--color-ink); margin-inline: auto; }
+.h1-line { display: block; white-space: nowrap; }
 .lead { font-size: var(--text-lead); color: var(--color-ink); margin: var(--space-lg) auto 0; max-width: 34ch; }
 .actions { margin-top: var(--space-lg); }
 .hero .btn { box-shadow: 0 0 0 2px var(--color-ink); }
