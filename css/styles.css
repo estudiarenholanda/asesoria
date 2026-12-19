@@ -89,10 +89,13 @@ h3 { font-size: calc(var(--text-title) * 1.18); font-weight: 400; letter-spacing
 .section-lead { color: var(--color-ink-2); font-size: var(--text-lead); max-width: 52ch; margin: calc(var(--space-md) - var(--space-xl)) 0 var(--space-xl); }
 .reasons-note { margin-top: var(--space-xl); color: var(--color-muted); font-size: var(--text-sm); }
 
-/* services: plain running text in two columns, the name in bold at the start of each line */
-.services { columns: 2; column-gap: var(--space-2xl); max-width: 72rem; }
-.services li { break-inside: avoid; margin-bottom: var(--space-md); color: var(--color-ink-2); max-width: 60ch; }
-.services strong { font-weight: 600; color: var(--color-ink); }
+/* services: grouped in three stages, a short heading over a plain list */
+.stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2xl); }
+.stage h3 { font-size: clamp(1.5rem, 1vw + 1.1rem, 2rem); padding-bottom: var(--space-sm); border-bottom: 1px solid color-mix(in oklab, var(--color-ink) 25%, transparent); }
+.stage ul { margin-top: var(--space-sm); }
+.stage li { padding-block: var(--space-xs); color: var(--color-ink-2); }
+.stages-note { margin-top: var(--space-xl); color: var(--color-ink-2); }
+.stages-note strong { font-weight: 600; color: var(--color-ink); }
 
 /* why us: four plain points, two columns */
 .why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); max-width: 64rem; }
@@ -213,6 +216,6 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
   .rcard { flex-basis: 85%; }
   .car-prev { grid-row: 2; justify-self: end; }
   .car-next { grid-row: 2; justify-self: start; }
-  .services { columns: 1; }
+  .stages { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .plan { padding: var(--space-lg); }
   }
