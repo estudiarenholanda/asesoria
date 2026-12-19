@@ -21,6 +21,8 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 
 /* type: the whole page one step smaller, by the owner's request */
 html { font-size: 93.75%; }
+/* body text one step up again, headings stay as they are */
+:root { --text-sm: 1rem; --text-md: 1.125rem; --text-lead: clamp(1.25rem, 0.35vw + 1.125rem, 1.5rem); }
 
 /* nav */
 .top { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper-2); }
