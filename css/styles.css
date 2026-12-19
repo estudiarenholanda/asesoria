@@ -26,9 +26,10 @@ html { font-size: 93.75%; }
 
 /* nav */
 .top { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); box-shadow: 0 1px 0 color-mix(in oklab, var(--color-ink) 12%, transparent); }
-.top-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 76px; }
+.top-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 60px; }
 .brand { font-family: var(--font-display); font-weight: 400; color: var(--color-ink); text-decoration: none; font-size: 1.5rem; letter-spacing: 0; white-space: nowrap; }
 .nav { display: flex; align-items: center; gap: var(--space-lg); }
+.nav .btn { padding: var(--space-2xs) var(--space-md); font-size: var(--text-sm); }
 .nav a:not(.btn) { color: var(--color-ink); text-decoration: none; font-size: var(--text-sm); white-space: nowrap; }
 .nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: 0.2em; }
 
@@ -47,7 +48,7 @@ html { font-size: 93.75%; }
 .hero > * { position: relative; }
 .hero :focus-visible { outline-color: var(--color-on-ink); }
 .hero h1, .hero .lead { color: var(--color-on-ink); }
-.hero-block { position: relative; padding: var(--space-2xl) 0 0; min-height: calc(100svh - 76px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.hero-block { position: relative; padding: var(--space-2xl) 0 0; min-height: calc(100svh - 60px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 /* hero drawing: a canal street, line only, in the page's blue and red */
 .art { display: block; width: 100%; height: auto; }
 .hero-text { position: relative; z-index: var(--z-base); margin-inline: auto; }
@@ -187,7 +188,7 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
 
 @media (max-width: 60rem) {
   .nav a:not(.btn) { display: none; }
-  .hero-block { padding: var(--space-2xl) 0 var(--space-2xl); min-height: calc(100svh - 76px); }
+  .hero-block { padding: var(--space-2xl) 0 var(--space-2xl); min-height: calc(100svh - 60px); }
     .rcard { flex-basis: calc((100% - var(--space-md)) / 2); }
   .plans { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); max-width: 34rem; margin-inline: auto; }
   .people, .faq { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
