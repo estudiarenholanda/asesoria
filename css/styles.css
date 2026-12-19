@@ -362,18 +362,5 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
   .brand { font-size: 1.125rem; }
   .btn-big { font-size: var(--text-md); }
 }
-@media (min-width: 40.01rem) and (max-width: 75rem) {
-  html { font-size: 14.5px; }
-  :root { --section-gap-s: 72px; --section-gap: 88px; --section-gap-l: 104px; }
-  h1 { font-size: 3.25rem; }
-  h2 { font-size: 1.875rem; }
-  .statement { font-size: 2.25rem; }
-  .rcard h3 { font-size: 1.375rem; }
-  .stage h3 { font-size: 1.375rem; }
-  .steps h3 { font-size: 1.25rem; }
-  .why h3, #por-que-nosotros .why h3 { font-size: 1.375rem; }
-  .plan-top h3 { font-size: 1.5rem; }
-  .plan-amount { font-size: 2rem; }
-  .hero-block { min-height: 70svh; }
-}
-@media (min-width: 60.01rem) and (max-width: 75rem) { .nav { gap: var(--space-md); } .nav a:not(.btn) { font-size: var(--text-xs); } }
+@media (min-width: 60.01rem) and (max-width: 75rem) { .nav { gap: var(--space-md); } .top-row .brand { font-size: 1.25rem; } }
+@media (min-width: 60.01rem) and (max-width: 68rem) { .nav a[href="#por-que"] { display: none; } }
