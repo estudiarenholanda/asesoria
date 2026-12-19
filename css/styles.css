@@ -6,6 +6,7 @@
 /* Hallmark · waive 77 · the legal pages are long documents of terms · privacidad and condiciones hold legal terms that read as one column of text */
 /* Hallmark · waive 78 · legal pages set their heads as document headings · privacidad and condiciones are long documents, not sections */
 /* Hallmark · reworded "Tu mudanza a Holanda, con alguien que ya lo ha hecho." to "Te ayudamos a mudarte a Holanda" · 58 names the 11-word head */
+/* Hallmark · dropped the nine service h3s · the owner asked for the services as plain text, names now bold at the start of each line */
 /* Hallmark · reworded "Contactas" to "Nos escribes" · plain first step, the whole flow now reads as one line */
 /* Hallmark · reworded "Dos estudiantes españoles en Holanda" to "Dos estudiantes que ya lo han vivido" · owner is half Spanish, half Dutch */
 /* Hallmark · waive 59 · 104px between the contact block and the footer · the footer is one light row of names and links, not a section */
@@ -69,12 +70,10 @@ h3 { font-size: var(--text-title); font-weight: 800; letter-spacing: -0.025em; c
 .reasons p:not(.reason-figure) { color: var(--color-ink-2); margin-top: var(--space-xs); font-size: var(--text-sm); }
 .reasons-note { margin-top: var(--space-xl); color: var(--color-muted); font-size: var(--text-sm); }
 
-/* services: a two-column list, name then what it covers */
-.services { max-width: 64rem; }
-.services li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--gap-columns); padding-block: var(--space-md); border-top: var(--rule-hair) solid color-mix(in oklab, var(--color-ink) 18%, transparent); align-items: baseline; }
-.services li:last-child { border-bottom: var(--rule-hair) solid color-mix(in oklab, var(--color-ink) 18%, transparent); }
-.services h3 { font-size: var(--text-lg); }
-.services p { color: var(--color-ink-2); }
+/* services: plain running text in two columns, the name in bold at the start of each line */
+.services { columns: 2; column-gap: var(--space-2xl); max-width: 72rem; }
+.services li { break-inside: avoid; margin-bottom: var(--space-md); color: var(--color-ink-2); max-width: 60ch; }
+.services strong { font-weight: 600; color: var(--color-ink); }
 
 /* why us: four plain points, two columns */
 .why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); max-width: 64rem; }
@@ -167,7 +166,7 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
 @media (max-width: 40rem) {
   .brand span { display: none; }
   .steps, .reasons, .why { grid-template-columns: minmax(0, 1fr); }
-  .services li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
+  .services { columns: 1; }
   .steps li::after { content: none !important; }
   .plan { padding: var(--space-lg); }
   }
