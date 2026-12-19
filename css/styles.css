@@ -1,5 +1,5 @@
 /* Hallmark · shape: the route, from first call to arrival · genre: playful · theme: custom · redesign: full · job: book · idea: "a light blue block carries the one promise, then the page walks the route from first call to arrival" · vibe: "Dutch blue and red, heavy tight type"
- * paper: #ffffff · accent: oklch(49% 0.18 24) · display: Gilda Display (closest free match to the owner's reference) · body: Figtree · hero: the whole first screen light blue, edge to edge, the head huge and centred by the owner's request · nav: wordmark, four anchors, one red action · footer: one row, names and three links, light · imagery: one blurred street photo behind the hero text, chosen by the owner · signature: the headline set huge in the light blue block
+ * paper: #ffffff · accent: oklch(49% 0.18 24) · display: Playfair Display (owner's reference) · body: Figtree · hero: the whole first screen light blue, edge to edge, the head huge and centred by the owner's request · nav: wordmark, four anchors, one red action · footer: one row, names and three links, light · imagery: one blurred street photo behind the hero text, chosen by the owner · signature: the headline set huge in the light blue block
  * axes: light/grotesk-heavy/chromatic-red · posture: Banner · contrast: pass · fold: pass · surface: absolute · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S3 R4 V5 · weakest: S, no photographs of the owners yet; the owners chose no photographs, so the people section is set in type */
 /* Hallmark · waive 7b · paper is #ffffff by the owner's request · the owner asked for true white and no tinted surfaces on this page */
@@ -14,7 +14,7 @@
 /* Hallmark · waive 79 · the owner asked for the whole first screen in blue; the head is centred in it, so the space above and below is even */
 /* Hallmark · waive 80 · the owner asked for a line drawing of Holanda in the hero, after a reference she sent */
 /* Hallmark · waive 42 · wordmark, four anchors and the Contactar action · the anchors are the page's existing wiring and the owner kept them */
-@import url("./tokens.css?v=31");
+@import url("./tokens.css?v=45");
 @import url("./base.css?v=31");
 
 ul, ol { list-style: none; margin: 0; padding: 0; }
