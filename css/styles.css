@@ -549,3 +549,20 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
 }
 .bar-lab { hyphens: manual; overflow-wrap: normal; }
 @media (min-width: 40.01rem) and (max-width: 75rem) { .bar-lab { font-size: var(--text-xs); } .bar-val { left: var(--space-xs); right: var(--space-2xs); } }
+/* Cifras v3: bloques que se solapan, como en la referencia */
+@media (min-width: 40.01rem) {
+  .bars { display: block; position: relative; height: 28rem; }
+  .bars .bar-item { position: absolute; bottom: 0; height: var(--h); display: block; }
+  .bars .bar-item .bar, .bars-wait .bar-item .bar { height: 100%; }
+  .bars .bar-c1 { left: 0; width: 32%; --h: 58%; z-index: 2; }
+  .bars .bar-c2 { left: 30%; width: 34%; --h: 74%; z-index: 1; }
+  .bars .bar-c3 { left: 46%; width: 28%; --h: 40%; z-index: 3; }
+  .bars .bar-c4 { left: 62%; width: 38%; --h: 100%; z-index: 0; }
+  .bars .bar-c1 .bar { background: var(--color-ink); }
+  .bars .bar-c3 .bar { background: var(--color-steel); }
+  .bars .bar-c1 .bar-num, .bars .bar-c1 .bar-lab { color: var(--color-on-ink); }
+  .bars .bar-c3 .bar-num, .bars .bar-c3 .bar-lab { color: var(--color-ink); }
+  .bars .bar-c4 .bar-val { left: calc(6% + var(--space-md)); right: var(--space-md); }
+}
+@media (max-width: 40rem) { .bar-c1 { --h: 64%; } .bar-c2 { --h: 76%; } .bar-c3 { --h: 88%; } .bar-c4 { --h: 100%; } }
+@media (min-width: 40.01rem) { .bars .bar-c2 .bar-val { left: calc(6% + var(--space-sm)); } }
