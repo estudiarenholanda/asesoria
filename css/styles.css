@@ -566,3 +566,8 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
 }
 @media (max-width: 40rem) { .bar-c1 { --h: 64%; } .bar-c2 { --h: 76%; } .bar-c3 { --h: 88%; } .bar-c4 { --h: 100%; } }
 @media (min-width: 40.01rem) { .bars .bar-c2 .bar-val { left: calc(6% + var(--space-sm)); } }
+/* Fotos de los fundadores */
+.avatar { display: block; width: 7rem; height: 7rem; border-radius: 50%; object-fit: cover; margin-bottom: var(--space-md); border: 3px solid var(--color-on-ink); }
+.case-who { display: flex; align-items: center; gap: var(--space-sm); }
+.avatar-sm { width: 3.5rem; height: 3.5rem; margin: 0; border-width: 2px; }
+@media (max-width: 40rem) { .avatar { width: 5rem; height: 5rem; margin-bottom: var(--space-sm); } .avatar-sm { width: 3rem; height: 3rem; margin: 0; } }
