@@ -222,3 +222,11 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
   .stages { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .plan { padding: var(--space-lg); }
   }
+
+/* nosotros: dark band in the palette navy */
+#nosotros { background: var(--color-ink); }
+#nosotros h2, #nosotros h3 { color: var(--color-on-ink); }
+#nosotros .role { color: var(--color-on-ink-soft); }
+#nosotros .person p:not(.role) { color: var(--color-on-ink); }
+#nosotros a { color: var(--color-on-ink); }
+#nosotros :focus-visible { outline-color: var(--color-on-ink); }
