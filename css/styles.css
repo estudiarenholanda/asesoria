@@ -106,6 +106,10 @@ h3 { font-size: calc(var(--text-title) * 1.18); font-weight: 400; letter-spacing
 .steps h3 { color: var(--color-ink); font-size: clamp(1.75rem, 1.5vw + 1.2rem, 2.5rem); margin-top: var(--space-xs); }
 .steps p { color: var(--color-ink-2); margin: var(--space-xs) auto 0; max-width: 30ch; font-size: var(--text-lead); }
 .process-more { margin-top: var(--space-2xl); color: var(--color-ink-2); }
+/* soft fade as each step scrolls in; only when JS runs and motion is allowed */
+.js .steps li { opacity: 0; transform: translateY(16px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
+.js .steps li.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .steps li { opacity: 1; transform: none; transition: none; } }
 
 /* plans: three white cards, blue head band, price and a full-width action at the foot */
 .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); align-items: stretch; }
