@@ -25,7 +25,7 @@ html { font-size: 93.75%; }
 :root { --text-sm: 1rem; --text-md: 1.125rem; --text-lead: clamp(1.25rem, 0.35vw + 1.125rem, 1.5rem); }
 
 /* nav */
-.top { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper-2); }
+.top { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); box-shadow: 0 1px 0 color-mix(in oklab, var(--color-ink) 12%, transparent); }
 .top-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 76px; }
 .brand { font-family: var(--font-display); font-weight: 400; color: var(--color-ink); text-decoration: none; font-size: 1.5rem; letter-spacing: 0; white-space: nowrap; }
 .nav { display: flex; align-items: center; gap: var(--space-lg); }
