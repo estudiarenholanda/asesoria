@@ -105,21 +105,25 @@ h3 { font-size: calc(var(--text-title) * 1.18); font-weight: 400; letter-spacing
 /* steps: centred, one under the other, a large numeral over each */
 .process { text-align: center; }
 .process h2 { margin-inline: auto; max-width: none; }
-.steps { display: grid; gap: 0; max-width: 34rem; margin: var(--space-xl) auto 0; }
-/* a thin line runs down from each step to the next */
-.steps li:not(:last-child)::after { content: ""; display: block; width: 1px; height: clamp(56px, 8vw, 88px); margin: var(--space-lg) auto; background: var(--color-steel); transform-origin: top; }
-.step-num { display: block; font-family: var(--font-display); font-size: clamp(3rem, 4vw, 4.5rem); line-height: 1; color: var(--color-ink); font-variant-numeric: lining-nums; }
-.steps h3 { color: var(--color-ink); font-size: clamp(1.75rem, 1.5vw + 1.2rem, 2.5rem); margin-top: var(--space-xs); }
-.steps p { color: var(--color-ink-2); margin: var(--space-xs) auto 0; max-width: 30ch; font-size: var(--text-lead); }
-.process-more { margin-top: var(--space-2xl); color: var(--color-ink-2); }
-/* soft fade as each step scrolls in; only when JS runs and motion is allowed */
-.js .steps li > * { opacity: 0; transform: translateY(24px); transition: opacity 1100ms var(--ease-out), transform 1100ms var(--ease-out); transition-delay: var(--d, 0ms); }
-.js .steps li > h3 { transition-delay: calc(var(--d, 0ms) + 150ms); }
-.js .steps li > p { transition-delay: calc(var(--d, 0ms) + 300ms); }
-.js .steps li:not(:last-child)::after { transform: scaleY(0); transition: transform 1000ms var(--ease-out); transition-delay: calc(var(--d, 0ms) + 600ms); }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xl); position: relative; max-width: none; margin: var(--space-xl) 0 0; }
+.steps::before { content: ""; position: absolute; top: 2.1rem; left: 12.5%; right: 12.5%; height: 1px; background: var(--color-steel); transform-origin: left; }
+.steps li { position: relative; }
+.step-num { display: block; position: relative; width: 4.2rem; height: 4.2rem; line-height: 4.2rem; margin: 0 auto; border: 1px solid var(--color-steel); border-radius: 50%; background: var(--color-paper); font-family: var(--font-display); font-size: 2.25rem; color: var(--color-accent); font-variant-numeric: lining-nums; }
+.steps h3 { color: var(--color-ink); font-size: 1.5rem; margin-top: var(--space-md); }
+.steps p { color: var(--color-ink-2); margin: var(--space-xs) auto 0; max-width: 22ch; font-size: var(--text-md); }
+.process-more { margin-top: var(--space-xl); color: var(--color-ink-2); }
+@media (max-width: 47.99rem) {
+  .steps { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+  .steps::before { top: 2.1rem; bottom: 2.1rem; left: 50%; right: auto; width: 1px; height: auto; display: none; }
+}
+/* steps fade in one after another when the row scrolls into view */
+.js .steps li > * { opacity: 0; transform: translateY(16px); transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out); transition-delay: var(--d, 0ms); }
+.js .steps li > h3 { transition-delay: calc(var(--d, 0ms) + 120ms); }
+.js .steps li > p { transition-delay: calc(var(--d, 0ms) + 240ms); }
+.js .steps::before { transform: scaleX(0); transition: transform 1600ms var(--ease-out); }
+.js .steps:has(li.is-visible)::before { transform: scaleX(1); }
 .js .steps li.is-visible > * { opacity: 1; transform: none; }
-.js .steps li.is-visible::after { transform: scaleY(1); }
-@media (prefers-reduced-motion: reduce) { .js .steps li > *, .js .steps li::after { opacity: 1; transform: none !important; transition: none; } }
+@media (prefers-reduced-motion: reduce) { .js .steps li > *, .js .steps::before { opacity: 1; transform: none !important; transition: none; } }
 
 /* plans: three white cards, blue head band, price and a full-width action at the foot */
 .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); align-items: stretch; }
