@@ -1,5 +1,5 @@
 /* Hallmark · shape: the route, from first call to arrival · genre: playful · theme: custom · redesign: full · job: book · idea: "a light blue block carries the one promise, then the page walks the route from first call to arrival" · vibe: "Dutch blue and red, heavy tight type"
- * paper: #ffffff · accent: oklch(49% 0.18 24) · display: Cormorant Garamond (owner chose it) · body: Figtree · hero: the whole first screen light blue, edge to edge, the head huge and centred by the owner's request · nav: wordmark, four anchors, one red action · footer: one row, names and three links, light · imagery: none, no photographs by the owner's choice · signature: the headline set huge in the light blue block
+ * paper: #ffffff · accent: oklch(49% 0.18 24) · display: Gilda Display (closest free match to the owner's reference) · body: Figtree · hero: the whole first screen light blue, edge to edge, the head huge and centred by the owner's request · nav: wordmark, four anchors, one red action · footer: one row, names and three links, light · imagery: none, no photographs by the owner's choice · signature: the headline set huge in the light blue block
  * axes: light/grotesk-heavy/chromatic-red · posture: Banner · contrast: pass · fold: pass · surface: absolute · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S3 R4 V5 · weakest: S, no photographs of the owners yet; the owners chose no photographs, so the people section is set in type */
 /* Hallmark · waive 7b · paper is #ffffff by the owner's request · the owner asked for true white and no tinted surfaces on this page */
@@ -14,8 +14,8 @@
 /* Hallmark · waive 79 · the owner asked for the whole first screen in blue; the head is centred in it, so the space above and below is even */
 /* Hallmark · waive 80 · the owner asked for a line drawing of Holanda in the hero, after a reference she sent */
 /* Hallmark · waive 42 · wordmark, four anchors and the Contactar action · the anchors are the page's existing wiring and the owner kept them */
-@import url("./tokens.css?v=30");
-@import url("./base.css?v=30");
+@import url("./tokens.css?v=31");
+@import url("./base.css?v=31");
 
 ul, ol { list-style: none; margin: 0; padding: 0; }
 
@@ -27,7 +27,7 @@ html { font-size: 93.75%; }
 /* nav */
 .top { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper-2); }
 .top-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 76px; }
-.brand { font-family: var(--font-display); font-weight: 700; color: var(--color-ink); text-decoration: none; font-size: 1.5rem; letter-spacing: 0; white-space: nowrap; }
+.brand { font-family: var(--font-display); font-weight: 400; color: var(--color-ink); text-decoration: none; font-size: 1.5rem; letter-spacing: 0; white-space: nowrap; }
 .nav { display: flex; align-items: center; gap: var(--space-lg); }
 .nav a:not(.btn) { color: var(--color-ink); text-decoration: none; font-size: var(--text-sm); white-space: nowrap; }
 .nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: 0.2em; }
@@ -49,7 +49,7 @@ html { font-size: 93.75%; }
 .hero-img { display: block; width: auto; height: clamp(180px, 30svh, 340px); max-width: 100%; }
 .art { display: block; width: 100%; height: auto; }
 .hero-text { position: relative; z-index: var(--z-base); margin-inline: auto; }
-h1 { font-size: clamp(2.125rem, 7vw, 6rem); font-weight: 700; line-height: 0.95; letter-spacing: var(--tracking-display); color: var(--color-ink); margin-inline: auto; }
+h1 { font-size: clamp(2.125rem, 7vw, 6rem); font-weight: 400; line-height: 0.95; letter-spacing: var(--tracking-display); color: var(--color-ink); margin-inline: auto; }
 .h1-line { display: block; white-space: nowrap; }
 .lead { font-size: var(--text-lead); color: var(--color-ink); margin: var(--space-lg) auto 0; max-width: 40ch; text-wrap: balance; }
 .actions { margin-top: var(--space-lg); }
@@ -61,8 +61,8 @@ h1 { font-size: clamp(2.125rem, 7vw, 6rem); font-weight: 700; line-height: 0.95;
 #preguntas { padding-bottom: 0; }
 .hero + .section { padding-top: var(--section-gap-s); }
 .section-tight { padding-top: 0; }
-h2 { font-size: clamp(2rem, 1.9vw + 1.15rem, 3.25rem); font-weight: 700; line-height: 0.98; letter-spacing: var(--tracking-display); color: var(--color-ink); max-width: 16ch; margin-bottom: var(--space-xl); }
-h3 { font-size: calc(var(--text-title) * 1.18); font-weight: 700; letter-spacing: 0; color: var(--color-ink); line-height: 1.15; }
+h2 { font-size: clamp(2rem, 1.9vw + 1.15rem, 3.25rem); font-weight: 400; line-height: 0.98; letter-spacing: var(--tracking-display); color: var(--color-ink); max-width: 16ch; margin-bottom: var(--space-xl); }
+h3 { font-size: calc(var(--text-title) * 1.18); font-weight: 400; letter-spacing: 0; color: var(--color-ink); line-height: 1.15; }
 .head-row { display: flex; justify-content: space-between; align-items: end; gap: var(--space-lg); flex-wrap: wrap; margin-bottom: var(--space-xl); }
 .head-row h2 { margin-bottom: 0; }
 .head-row p { color: var(--color-ink-2); font-size: var(--text-sm); }
@@ -95,12 +95,14 @@ h3 { font-size: calc(var(--text-title) * 1.18); font-weight: 700; letter-spacing
 .why li { border-top: 3px solid var(--color-ink); padding-top: var(--space-lg); }
 .why p { color: var(--color-ink-2); margin-top: var(--space-xs); max-width: 46ch; }
 
-/* steps: one plain line of four moves, joined by arrows */
-.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xl) var(--space-2xl); }
-.steps li { position: relative; }
-.steps li:not(:last-child)::after { content: "→"; position: absolute; right: calc(var(--space-2xl) / -2 - 0.5em); top: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--text-2xl); line-height: 1; color: var(--color-blue); }
-.steps h3 { color: var(--color-ink); font-size: var(--text-2xl); }
-.steps p { color: var(--color-ink-2); margin-top: var(--space-xs); max-width: 30ch; }
+/* steps: centred, one under the other, a large numeral over each */
+.process { text-align: center; }
+.process h2 { margin-inline: auto; max-width: none; }
+.steps { display: grid; gap: var(--space-2xl); max-width: 34rem; margin: var(--space-xl) auto 0; }
+.step-num { display: block; font-family: var(--font-display); font-size: clamp(3rem, 4vw, 4.5rem); line-height: 1; color: var(--color-ink); font-variant-numeric: lining-nums; }
+.steps h3 { color: var(--color-ink); font-size: clamp(1.75rem, 1.5vw + 1.2rem, 2.5rem); margin-top: var(--space-xs); }
+.steps p { color: var(--color-ink-2); margin: var(--space-xs) auto 0; max-width: 30ch; font-size: var(--text-lead); }
+.process-more { margin-top: var(--space-2xl); color: var(--color-ink-2); }
 
 /* plans: three white cards, blue head band, price and a full-width action at the foot */
 .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); align-items: stretch; }
@@ -115,7 +117,7 @@ h3 { font-size: calc(var(--text-title) * 1.18); font-weight: 700; letter-spacing
 .checks li { position: relative; padding: var(--space-2xs) 0 var(--space-2xs) 1.75em; margin-top: var(--space-xs); color: var(--color-ink); }
 .checks li::before { content: ""; position: absolute; left: 0.25em; top: 0.5em; width: 0.45em; height: 0.85em; border: solid var(--color-blue); border-width: 0 3px 3px 0; transform: rotate(40deg); }
 .plan-price { border-top: var(--rule-hair) solid color-mix(in oklab, var(--color-ink) 14%, transparent); text-align: center; padding: var(--space-md) var(--space-lg) var(--space-lg); }
-.plan-amount { font-family: var(--font-display); font-variant-numeric: lining-nums; font-weight: 700; font-size: clamp(2rem, 3.2vw, 3rem); line-height: 1; letter-spacing: var(--tracking-display); color: var(--color-ink); margin-top: var(--space-2xs); }
+.plan-amount { font-family: var(--font-display); font-variant-numeric: lining-nums; font-weight: 400; font-size: clamp(2rem, 3.2vw, 3rem); line-height: 1; letter-spacing: var(--tracking-display); color: var(--color-ink); margin-top: var(--space-2xs); }
 .plan-btn { display: block; text-align: center; padding: var(--space-sm) var(--space-lg); line-height: 1.4; background: var(--color-paper); color: var(--color-ink); border-top: var(--rule-hair) solid color-mix(in oklab, var(--color-ink) 14%, transparent); font-family: var(--font-body); font-weight: 600; font-size: var(--text-md); text-decoration: none; transition: opacity var(--dur-micro) var(--ease-out); }
 .plan-btn-red { background: var(--color-accent); color: var(--color-accent-ink); border-top-color: transparent; }
 .plan-btn:hover { text-decoration: underline; text-underline-offset: 0.2em; }
@@ -184,22 +186,19 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
 @media (max-width: 60rem) {
   .nav a:not(.btn) { display: none; }
   .hero-block { padding: var(--space-2xl) 0 var(--space-2xl); min-height: calc(100svh - 76px); }
-    .steps { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .rcard { flex-basis: calc((100% - var(--space-md)) / 2); }
-    .steps li:nth-child(2)::after { content: none; }
   .plans { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); max-width: 34rem; margin-inline: auto; }
   .people, .faq { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .contact-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .book { padding: var(--space-lg); }
 }
 @media (max-width: 40rem) {
-  .steps, .why { grid-template-columns: minmax(0, 1fr); }
+  .why { grid-template-columns: minmax(0, 1fr); }
   .carousel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .reasons-track { grid-column: 1 / -1; grid-row: 1; }
   .rcard { flex-basis: 85%; }
   .car-prev { grid-row: 2; justify-self: end; }
   .car-next { grid-row: 2; justify-self: start; }
   .services { columns: 1; }
-  .steps li::after { content: none !important; }
   .plan { padding: var(--space-lg); }
   }
