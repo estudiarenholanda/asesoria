@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@500;800&family=Figtree:wght@400;600&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=4">
+<link rel="stylesheet" href="css/styles.css?v=5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 30V12l6-6 6 6 6-6 6 6v18z' fill='%23669BBC' stroke='%23003049' stroke-width='2'/%3E%3Crect x='13' y='21' width='6' height='9' fill='%23C1121F'/%3E%3C/svg%3E">
 <script data-goatcounter="https://estudiarenholanda.goatcounter.com/count" async src="assets/count.js"></script>
 </head>
@@ -33,7 +33,7 @@
 <section class="hero">
   <div class="container">
     <div class="hero-block">
-      <svg class="route" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M-20 400 C 60 380, 120 470, 150 540 C 230 330, 420 170, 600 260 C 700 310, 720 420, 760 540 C 860 300, 1000 150, 1220 60" /></svg>
+      <svg class="route" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M640 560 C 700 300, 820 220, 880 360 C 910 440, 920 500, 925 560 C 1000 320, 1090 170, 1230 100" /></svg>
       <div class="hero-text">
         <h1>Te ayudamos a mudarte a Holanda</h1>
         <p class="lead">Dos estudiantes españoles te explican universidad, beca DUO, seguro y llegada.</p>
@@ -99,13 +99,11 @@
     <h2 class="statement">Dos estudiantes españoles en Holanda</h2>
     <div class="people">
       <article class="person">
-        <div class="photo" data-slot="foto-silke" data-alt="Foto de Silke"><span aria-hidden="true">S</span></div>
         <h3>Silke</h3>
         <p class="role">International Business Administration, Tilburg University</p>
         <p>Se mudó a Holanda con 18 años y aprendió cómo funcionaba todo a base de preguntar, equivocarse y volver a intentarlo. Es la autora de <a href="https://estudiarenholanda.github.io/estudiarenholanda/">Estudiar en Holanda</a>, una guía gratuita en español para estudiantes.</p>
       </article>
       <article class="person">
-        <div class="photo" data-slot="foto-angel" data-alt="Foto de Ángel Molina"><span aria-hidden="true">Á</span></div>
         <h3>Ángel Molina</h3>
         <p class="role">Máster en Finance and Investment, Rotterdam</p>
         <p>Se mudó a Holanda desde Málaga con 19 años. Estudió International Business Administration en Tilburg y ahora hace el máster en Finance and Investment en Rotterdam, mientras hace prácticas en ING.</p>
@@ -171,7 +169,5 @@
   </div>
 </footer>
 
-<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
-document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
 </body>
 </html>
