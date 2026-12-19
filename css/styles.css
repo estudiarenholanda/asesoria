@@ -284,3 +284,11 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
 @media (prefers-reduced-motion: reduce) { .plans-box:not([hidden]) { animation: none; } }
 .btn-big { white-space: nowrap; }
 @media (max-width: 47.99rem) { .btn-big { padding-inline: var(--space-xl); } }
+
+/* cómo funciona: navy band so it reads apart from the white sections around it */
+#proceso { background: var(--color-ink); padding-top: var(--section-gap-s); padding-bottom: var(--section-gap-s); }
+#proceso h2, #proceso h3 { color: var(--color-on-ink); }
+#proceso .steps p, #proceso .process-more { color: var(--color-on-ink-soft); }
+#proceso .process-more a { color: var(--color-on-ink); }
+#proceso .step-num { background: var(--color-paper); border-color: var(--color-paper); }
+#proceso :focus-visible { outline-color: var(--color-on-ink); }
