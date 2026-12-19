@@ -314,3 +314,37 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
 #por-que-nosotros .why { margin-inline: auto; }
 @media (max-width: 40rem) { #por-que-nosotros .container > h2, #por-que-nosotros .section-lead { text-align: left; } }
 @media (min-width: 40.01rem) { #por-que-nosotros .why h3 { font-size: 1.625rem; } }
+
+/* móvil aún más compacto (petición de la dueña) */
+@media (max-width: 40rem) {
+  html { font-size: 14px; }
+  :root { --section-gap-s: 32px; --section-gap: 40px; --section-gap-l: 48px; --space-lg: 18px; --space-xl: 22px; --space-2xl: 32px; --space-3xl: 44px; }
+  .top-row { min-height: 52px; }
+  .brand { font-size: 1.25rem; }
+  h1 { font-size: 1.875rem; }
+  h2 { font-size: 1.5rem; }
+  .statement { font-size: 1.625rem; }
+  .hero-block { padding: var(--space-2xl) 0; }
+  .lead { font-size: 1rem; line-height: 1.45; }
+  .btn { padding: var(--space-xs) var(--space-md); }
+  .rcard h3, .stage h3 { font-size: 1.25rem; }
+  .rcard-ic { width: 52px; height: 52px; }
+  .rcard-art { padding: var(--space-md); }
+  .stage h3 { padding-bottom: var(--space-2xs); }
+  .stage li { padding-block: var(--space-3xs); }
+  .steps h3, .why h3 { font-size: 1.125rem; }
+  .step-num { width: 2.25rem; height: 2.25rem; line-height: 2.25rem; font-size: 1.125rem; }
+  .steps li { grid-template-columns: 2.25rem minmax(0, 1fr); }
+  .plan-top { padding: var(--space-md); }
+  .plan-top h3 { font-size: 1.375rem; }
+  .plan-body { padding: var(--space-md); }
+  .checks li { margin-top: 0; }
+  .plan-amount { font-size: 1.5rem; }
+  .btn-big { font-size: var(--text-lg); padding: var(--space-sm) var(--space-xl); }
+  summary { padding-block: var(--space-sm); }
+  #nosotros::after { height: 180px; }
+  #nosotros > .container { padding-top: 152px; }
+  .person h3 { font-size: 1.25rem; }
+  .book { padding: var(--space-md); }
+  .field input, .field textarea { padding: var(--space-xs) var(--space-sm); }
+}
