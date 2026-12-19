@@ -113,21 +113,6 @@
   </div>
 </section>
 
-<section class="section section-grey" id="cifras">
-  <div class="container stats">
-    <div class="stats-text">
-      <h2>Los Países Bajos en cifras</h2>
-      <p class="stats-src">Fuentes: Nuffic (curso 2025-26), Times Higher Education 2026, Rijksoverheid y DUO (2026).</p>
-    </div>
-    <ol class="bars">
-      <li class="bar-item bar-c1"><span class="bar"><span class="bar-val"><span class="bar-num">2.694 €</span><span class="bar-lab">de matrícula al año para estudiantes de la UE</span></span></span></li>
-      <li class="bar-item bar-c2"><span class="bar"><span class="bar-val"><span class="bar-num">324 €</span><span class="bar-lab">al mes de beca DUO si no vives con tus padres</span></span></span></li>
-      <li class="bar-item bar-c3"><span class="bar"><span class="bar-val"><span class="bar-num">11</span><span class="bar-lab">universidades entre las 200 mejores del mundo</span></span></span></li>
-      <li class="bar-item bar-c4"><span class="bar"><span class="bar-val"><span class="bar-num">129.764</span><span class="bar-lab">estudiantes internacionales hacen allí un grado o un máster</span></span></span></li>
-    </ol>
-  </div>
-</section>
-
 <section class="section" id="ciudades">
   <div class="container">
     <h2>¿Gran ciudad o ciudad universitaria?</h2>
@@ -658,14 +643,6 @@
       });
     });
   });
-  // Barras que suben al llegar a ellas. Sin animación si la persona la tiene desactivada.
-  var bars = document.querySelector('.bars');
-  if (!bars || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  bars.classList.add('bars-wait');
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { bars.classList.add('bars-in'); io.disconnect(); } });
-  }, { threshold: 0.4 });
-  io.observe(bars);
 })();
 </script>
 </body>
