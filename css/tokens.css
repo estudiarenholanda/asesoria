@@ -13,6 +13,6 @@
   --color-rule: oklch(90% 0.02 255);
   --color-accent: oklch(49% 0.18 24); --color-accent-ink: #ffffff; --color-focus: oklch(49% 0.18 24);
   --font-display: "Rethink Sans", ui-sans-serif, sans-serif; --font-body: "Figtree", ui-sans-serif, sans-serif; --font-outlier: var(--font-body);
-  --radius-card: 28px; --color-on-ink: #ffffff; --color-on-ink-soft: oklch(84% 0.02 265); --color-blue: oklch(40% 0.13 262); --color-blue-soft: oklch(68% 0.09 258); --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --radius-card: 12px; --color-on-ink: #ffffff; --color-on-ink-soft: oklch(84% 0.02 265); --color-blue: oklch(40% 0.13 262); --color-blue-soft: oklch(68% 0.09 258); --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
   --tracking-display: -0.045em;
 }

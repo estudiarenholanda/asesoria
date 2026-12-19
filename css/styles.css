@@ -14,7 +14,7 @@
 /* Hallmark · waive 79 · the owner asked for the whole first screen in blue; the head is centred in it, so the space above and below is even */
 /* Hallmark · waive 80 · the owner asked for a line drawing of Holanda in the hero, after a reference she sent */
 /* Hallmark · waive 42 · wordmark, four anchors and the Contactar action · the anchors are the page's existing wiring and the owner kept them */
-@import url("./tokens.css");
+@import url("./tokens.css?v=26");
 @import url("./base.css");
 
 ul, ol { list-style: none; margin: 0; padding: 0; }
