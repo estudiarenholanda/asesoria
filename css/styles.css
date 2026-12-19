@@ -149,8 +149,6 @@ h3 { font-size: calc(var(--text-title) * 1.18); font-weight: 400; letter-spacing
 /* about: a statement, then the two of them */
 .section-soft { background: var(--color-paper-3); padding-block: var(--section-gap); }
 .statement { font-size: clamp(2.125rem, 4.2vw, 4rem); line-height: 1; max-width: none; margin: 0 auto var(--space-2xl); text-align: center; }
-#nosotros .people { text-align: center; }
-#nosotros .person p { margin-inline: auto; }
 .people { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl); }
 .role { color: var(--color-muted); font-size: var(--text-sm); margin: var(--space-2xs) 0 var(--space-sm); }
 .person p:not(.role) { color: var(--color-ink-2); }
@@ -235,3 +233,16 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
 #nosotros .person p:not(.role) { color: var(--color-on-ink); }
 #nosotros a { color: var(--color-on-ink); }
 #nosotros :focus-visible { outline-color: var(--color-on-ink); }
+
+/* nosotros: text on navy at the left, the owner's Amsterdam photo fading in from the right */
+#nosotros { position: relative; overflow: hidden; }
+#nosotros::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 58%; background: url("../assets/amsterdam.jpg") center / cover no-repeat; -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 55%); mask-image: linear-gradient(to right, transparent 0%, #000 55%); }
+#nosotros > .container { position: relative; z-index: 1; }
+#nosotros .statement { text-align: left; margin-inline: 0; }
+#nosotros .people { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); max-width: 34rem; margin-top: var(--space-xl); text-align: left; }
+#nosotros .person p { margin-inline: 0; }
+@media (max-width: 47.99rem) {
+  #nosotros { padding-top: 0; }
+  #nosotros::after { inset: 0 0 auto 0; width: 100%; height: 320px; -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%); mask-image: linear-gradient(to bottom, #000 40%, transparent 100%); }
+  #nosotros > .container { padding-top: 260px; }
+}
