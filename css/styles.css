@@ -46,7 +46,7 @@ html { font-size: 93.75%; }
 .hero-art { width: 100%; max-width: 1000px; margin-top: var(--space-lg); --art-ink: var(--color-ink); --art-faint: color-mix(in oklch, var(--color-ink) 35%, transparent); --art-fill: var(--color-paper); --art-red: var(--color-accent); --art-white: var(--color-paper); --art-blue: var(--color-blue); }
 .art { display: block; width: 100%; height: auto; }
 .hero-text { position: relative; z-index: var(--z-base); margin-inline: auto; }
-h1 { font-size: clamp(1.875rem, 7vw, 6.25rem); font-weight: 800; line-height: 0.95; letter-spacing: var(--tracking-display); color: var(--color-ink); margin-inline: auto; }
+h1 { font-size: clamp(1.75rem, 6vw, 5.25rem); font-weight: 800; line-height: 0.95; letter-spacing: var(--tracking-display); color: var(--color-ink); margin-inline: auto; }
 .h1-line { display: block; white-space: nowrap; }
 .lead { font-size: var(--text-lead); color: var(--color-ink); margin: var(--space-lg) auto 0; max-width: 34ch; }
 .actions { margin-top: var(--space-lg); }
@@ -58,7 +58,7 @@ h1 { font-size: clamp(1.875rem, 7vw, 6.25rem); font-weight: 800; line-height: 0.
 #preguntas { padding-bottom: 0; }
 .hero + .section { padding-top: var(--section-gap-s); }
 .section-tight { padding-top: 0; }
-h2 { font-size: var(--text-section); font-weight: 800; line-height: 0.98; letter-spacing: var(--tracking-display); color: var(--color-ink); max-width: 16ch; margin-bottom: var(--space-xl); }
+h2 { font-size: clamp(1.75rem, 1.6vw + 1rem, 2.75rem); font-weight: 800; line-height: 0.98; letter-spacing: var(--tracking-display); color: var(--color-ink); max-width: 16ch; margin-bottom: var(--space-xl); }
 h3 { font-size: var(--text-title); font-weight: 800; letter-spacing: -0.025em; color: var(--color-ink); line-height: 1.15; }
 .head-row { display: flex; justify-content: space-between; align-items: end; gap: var(--space-lg); flex-wrap: wrap; margin-bottom: var(--space-xl); }
 .head-row h2 { margin-bottom: 0; }
@@ -112,7 +112,7 @@ h3 { font-size: var(--text-title); font-weight: 800; letter-spacing: -0.025em; c
 
 /* about: a statement, then the two of them */
 .section-soft { background: var(--color-paper-3); padding-block: var(--section-gap); }
-.statement { font-size: clamp(2.75rem, 6vw, 6rem); line-height: 0.95; max-width: 13ch; margin: 0 auto var(--space-2xl); text-align: center; }
+.statement { font-size: clamp(1.875rem, 3.6vw, 3.5rem); line-height: 1; max-width: none; margin: 0 auto var(--space-2xl); text-align: center; }
 #nosotros .people { text-align: center; }
 #nosotros .person p { margin-inline: auto; }
 .people { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl); }
