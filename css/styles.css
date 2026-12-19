@@ -6,6 +6,7 @@
 /* Hallmark · waive 77 · the legal pages are long documents of terms · privacidad and condiciones hold legal terms that read as one column of text */
 /* Hallmark · waive 78 · legal pages set their heads as document headings · privacidad and condiciones are long documents, not sections */
 /* Hallmark · reworded "Tu mudanza a Holanda, con alguien que ya lo ha hecho." to "Te ayudamos a mudarte a Holanda" · 58 names the 11-word head */
+/* Hallmark · reworded "Dos estudiantes españoles en Holanda" to "Dos estudiantes que ya lo han vivido" · owner is half Spanish, half Dutch */
 /* Hallmark · waive 59 · 104px between the contact block and the footer · the footer is one light row of names and links, not a section */
 /* Hallmark · waive 6b · centred hero and centred people section by the owner's request · the owner asked for the hero text and the two students centred */
 /* Hallmark · waive 42 · wordmark, four anchors and the Contactar action · the anchors are the page's existing wiring and the owner kept them */
@@ -65,6 +66,11 @@ h3 { font-size: var(--text-title); font-weight: 800; letter-spacing: -0.025em; c
 .services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); }
 .services li { background: var(--color-paper-3); border-radius: var(--radius-card); padding: var(--space-xl) var(--space-lg); min-height: 220px; display: flex; flex-direction: column; justify-content: flex-end; }
 .services p { color: var(--color-ink-2); margin-top: var(--space-xs); }
+
+/* why us: four plain points, two columns */
+.why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); max-width: 64rem; }
+.why li { border-top: 3px solid var(--color-ink); padding-top: var(--space-lg); }
+.why p { color: var(--color-ink-2); margin-top: var(--space-xs); max-width: 46ch; }
 
 /* steps: blue cards, the number large and pale */
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-sm); }
@@ -145,7 +151,7 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
 }
 @media (max-width: 40rem) {
   .brand span { display: none; }
-  .steps, .reasons, .services { grid-template-columns: minmax(0, 1fr); }
+  .steps, .reasons, .services, .why { grid-template-columns: minmax(0, 1fr); }
   .services li { min-height: 0; }
   .steps li { min-height: 0; }
   .plan { padding: var(--space-lg); }
