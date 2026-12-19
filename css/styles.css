@@ -236,13 +236,13 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
 
 /* nosotros: text on navy at the left, the owner's Amsterdam photo fading in from the right */
 #nosotros { position: relative; overflow: hidden; }
-#nosotros::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 58%; background: url("../assets/amsterdam.jpg") center / cover no-repeat; -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 55%); mask-image: linear-gradient(to right, transparent 0%, #000 55%); }
+#nosotros::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 58%; background: url("../assets/amsterdam.jpg") center / cover no-repeat; -webkit-mask-image: linear-gradient(to right, transparent 0%, var(--color-ink) 55%); mask-image: linear-gradient(to right, transparent 0%, var(--color-ink) 55%); }
 #nosotros > .container { position: relative; z-index: 1; }
 #nosotros .statement { text-align: left; margin-inline: 0; }
 #nosotros .people { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); max-width: 34rem; margin-top: var(--space-xl); text-align: left; }
 #nosotros .person p { margin-inline: 0; }
 @media (max-width: 47.99rem) {
   #nosotros { padding-top: 0; }
-  #nosotros::after { inset: 0 0 auto 0; width: 100%; height: 320px; -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%); mask-image: linear-gradient(to bottom, #000 40%, transparent 100%); }
+  #nosotros::after { inset: 0 0 auto 0; width: 100%; height: 320px; -webkit-mask-image: linear-gradient(to bottom, var(--color-ink) 40%, transparent 100%); mask-image: linear-gradient(to bottom, var(--color-ink) 40%, transparent 100%); }
   #nosotros > .container { padding-top: 260px; }
 }
