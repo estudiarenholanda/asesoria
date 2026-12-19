@@ -612,3 +612,6 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
   .city-map .city-tab .city-dot { display: none; }
 }
 .city-map .city-tab[aria-selected="true"] { gap: var(--space-xs); }
+/* Textos a todo el ancho (petición: no cortar líneas antes de tiempo) */
+p:not([class]), .section-lead, #por-que-nosotros .section-lead, .why p, .steps p, .contact-intro p, .stats-sub, .case-text, .week-text p { max-width: none; }
+.why, .faq { max-width: none; }
