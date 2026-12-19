@@ -1,5 +1,5 @@
 /* Hallmark · shape: the route, from first call to arrival · genre: playful · theme: custom · redesign: full · job: book · idea: "a light blue block carries the one promise, then the page walks the route from first call to arrival" · vibe: "Dutch blue and red, heavy tight type"
- * paper: #ffffff · accent: oklch(49% 0.18 24) · display: Playfair Display (owner's reference) · body: Figtree · hero: the whole first screen light blue, edge to edge, the head huge and centred by the owner's request · nav: wordmark, four anchors, one red action · footer: one row, names and three links, light · imagery: one blurred street photo behind the hero text, chosen by the owner · signature: the headline set huge in the light blue block
+ * paper: #ffffff · accent: oklch(49% 0.18 24) · display: Playfair Display (owner's reference) · body: Playfair Display · hero: the whole first screen light blue, edge to edge, the head huge and centred by the owner's request · nav: wordmark, four anchors, one red action · footer: one row, names and three links, light · imagery: one blurred street photo behind the hero text, chosen by the owner · signature: the headline set huge in the light blue block
  * axes: light/grotesk-heavy/chromatic-red · posture: Banner · contrast: pass · fold: pass · surface: absolute · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S3 R4 V5 · weakest: S, no photographs of the owners yet; the owners chose no photographs, so the people section is set in type */
 /* Hallmark · waive 7b · paper is #ffffff by the owner's request · the owner asked for true white and no tinted surfaces on this page */
@@ -14,8 +14,8 @@
 /* Hallmark · waive 79 · the owner asked for the whole first screen in blue; the head is centred in it, so the space above and below is even */
 /* Hallmark · waive 80 · the owner asked for a line drawing of Holanda in the hero, after a reference she sent */
 /* Hallmark · waive 42 · wordmark, four anchors and the Contactar action · the anchors are the page's existing wiring and the owner kept them */
-@import url("./tokens.css?v=45");
-@import url("./base.css?v=31");
+@import url("./tokens.css?v=46");
+@import url("./base.css?v=46");
 
 ul, ol { list-style: none; margin: 0; padding: 0; }
 
@@ -43,7 +43,7 @@ html { font-size: 93.75%; }
 .text-link:active, .nav a:active, .foot a:active { opacity: 0.7; }
 
 /* hero: the whole first screen in light blue, edge to edge */
-.hero { position: relative; background: var(--color-ink) url("../assets/portada.jpg?v=3") center / cover no-repeat; }
+.hero { position: relative; background: var(--color-ink) url("../assets/contacto.jpg?v=2") center / cover no-repeat; }
 .hero::before { content: ""; position: absolute; inset: 0; background: color-mix(in oklab, var(--color-ink) 58%, transparent); }
 .hero > * { position: relative; }
 .hero :focus-visible { outline-color: var(--color-on-ink); }
@@ -163,7 +163,7 @@ summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
 
 /* contact: intro on the left, booking form on the right */
-.contact { position: relative; padding-block: var(--section-gap-s); background: var(--color-ink) url("../assets/contacto.jpg") center / cover no-repeat; }
+.contact { position: relative; padding-block: var(--section-gap-s); background: var(--color-ink) url("../assets/portada.jpg?v=3") center / cover no-repeat; }
 .contact::before { content: ""; position: absolute; inset: 0; background: color-mix(in oklab, var(--color-ink) 62%, transparent); }
 .contact > * { position: relative; }
 .contact-intro h2, .contact-intro p { color: var(--color-on-ink); }
