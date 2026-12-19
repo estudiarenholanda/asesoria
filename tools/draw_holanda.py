@@ -4,7 +4,7 @@ W,H=1200,440
 GROUND=330
 out=[]
 def a(s): out.append(s)
-INK='var(--art-ink)'; FAINT='var(--art-faint)'; RED='var(--art-red)'; FILL='var(--art-fill)'
+BLUEF='var(--art-blue)'; INK='var(--art-ink)'; FAINT='var(--art-faint)'; RED='var(--art-red)'; FILL='var(--art-fill)'
 a(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 70 {W} {H-70}" class="art" role="img" aria-labelledby="art-t">')
 a('<title id="art-t">Dibujo de una calle de Holanda: casas junto al canal, bicis, un barco y un molino al fondo</title>')
 a(f'<g fill="none" stroke-linecap="round" stroke-linejoin="round">')
@@ -44,7 +44,7 @@ a('</g>')
 # canal houses
 a(f'<g stroke="{INK}" stroke-width="2">')
 x=340
-specs=[(78,190,'step',None),(70,230,'bell',RED),(88,205,'neck',None),(72,245,'step',None),(84,200,'spout',RED),(76,225,'bell',None),(86,210,'step',None)]
+specs=[(78,190,'step',None),(70,230,'bell',BLUEF),(88,205,'neck',None),(72,245,'step',None),(84,200,'spout',BLUEF),(76,225,'bell',None),(86,210,'step',None)]
 def windows(x0,w,top,bottom,door_red):
     cols=2 if w<80 else 3
     pad=12
@@ -139,7 +139,7 @@ def lamp(lx):
 def bike(bx,red=False):
     r=15; y=GROUND-r
     a(f'<circle cx="{bx}" cy="{y}" r="{r}"/><circle cx="{bx+44}" cy="{y}" r="{r}"/>')
-    col=RED if red else INK
+    col='var(--art-blue)' if red else INK
     a(f'<path d="M{bx} {y} L{bx+18} {y-22} L{bx+38} {y-22} L{bx+44} {y} M{bx+18} {y-22} L{bx+22} {y} L{bx+38} {y-22} M{bx+22} {y} L{bx} {y}" stroke="{col}"/>')
     a(f'<path d="M{bx+16} {y-28} h8 M{bx+36} {y-22} l2 -10 h8"/>')
 lamp(100); bike(135); bike(212,True); tree(322)

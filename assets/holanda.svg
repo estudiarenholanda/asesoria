@@ -61,7 +61,7 @@
 <path d="M430.0 248 h18.0 M439.0 236 v28"/>
 <rect x="458.0" y="236" width="18.0" height="28" fill="var(--art-fill)"/>
 <path d="M458.0 248 h18.0 M467.0 236 v28"/>
-<path d="M442.0 330 v-38 a11 11 0 0 1 22 0 v38" fill="var(--art-red)"/>
+<path d="M442.0 330 v-38 a11 11 0 0 1 22 0 v38" fill="var(--art-blue)"/>
 <path d="M436.0 330 h34"/>
 <rect x="426" y="290" width="11.0" height="24" fill="var(--art-fill)"/>
 <rect x="469.0" y="290" width="11.0" height="24" fill="var(--art-fill)"/>
@@ -114,7 +114,7 @@
 <path d="M683.3 248 h13.3 M690.0 236 v28"/>
 <rect x="706.7" y="236" width="13.3" height="28" fill="var(--art-fill)"/>
 <path d="M706.7 248 h13.3 M713.3 236 v28"/>
-<path d="M679.0 330 v-38 a11 11 0 0 1 22 0 v38" fill="var(--art-red)"/>
+<path d="M679.0 330 v-38 a11 11 0 0 1 22 0 v38" fill="var(--art-blue)"/>
 <path d="M673.0 330 h34"/>
 <rect x="656" y="290" width="18.0" height="24" fill="var(--art-fill)"/>
 <rect x="706.0" y="290" width="18.0" height="24" fill="var(--art-fill)"/>
@@ -181,7 +181,7 @@
 <path d="M135 315 L153 293 L173 293 L179 315 M153 293 L157 315 L173 293 M157 315 L135 315" stroke="var(--art-ink)"/>
 <path d="M151 287 h8 M171 293 l2 -10 h8"/>
 <circle cx="212" cy="315" r="15"/><circle cx="256" cy="315" r="15"/>
-<path d="M212 315 L230 293 L250 293 L256 315 M230 293 L234 315 L250 293 M234 315 L212 315" stroke="var(--art-red)"/>
+<path d="M212 315 L230 293 L250 293 L256 315 M230 293 L234 315 L250 293 M234 315 L212 315" stroke="var(--art-blue)"/>
 <path d="M228 287 h8 M248 293 l2 -10 h8"/>
 <path d="M322 330 v-70 M322 290 l-14 -16 M322 278 l12 -14"/>
 <path d="M282 250 q-10 -30 18 -40 q6 -30 34 -22 q26 -14 36 14 q24 10 10 34 q4 26 -26 26 q-14 14 -36 4 q-30 6 -36 -16 Z" fill="var(--art-fill)"/>
@@ -190,7 +190,7 @@
 <path d="M1000 330 v-96 M990 330 h20"/>
 <path d="M990 234 h20 l-4 -18 h-12 Z" fill="var(--art-fill)"/>
 <circle cx="1020" cy="315" r="15"/><circle cx="1064" cy="315" r="15"/>
-<path d="M1020 315 L1038 293 L1058 293 L1064 315 M1038 293 L1042 315 L1058 293 M1042 315 L1020 315" stroke="var(--art-red)"/>
+<path d="M1020 315 L1038 293 L1058 293 L1064 315 M1038 293 L1042 315 L1058 293 M1042 315 L1020 315" stroke="var(--art-blue)"/>
 <path d="M1036 287 h8 M1056 293 l2 -10 h8"/>
 </g>
 </g></svg>
