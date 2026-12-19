@@ -298,3 +298,12 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
   .field input, .field textarea { font-size: 16px; }
   .book { padding: var(--space-lg); }
 }
+
+/* iconos de las tarjetas: línea blanca sobre azul, un detalle en rojo */
+.rcard-art { padding: var(--space-xl) var(--space-lg); color: var(--color-on-ink); }
+.rcard-ic { display: block; width: 88px; height: 88px; margin-inline: auto; overflow: visible; }
+.rcard-ic .ic-red { fill: var(--color-accent); stroke: none; }
+.rcard-ic .ic-red-line { fill: none; stroke: var(--color-accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.rcard-ic .ic-txt { font-family: var(--font-display); font-size: 17px; fill: var(--color-accent); font-variant-numeric: lining-nums; }
+.rcard-ic text[y="49"] { font-size: 22px; }
+@media (max-width: 40rem) { .rcard-ic { width: 64px; height: 64px; } .rcard-art { padding: var(--space-lg) var(--space-md); } }
