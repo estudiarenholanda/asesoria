@@ -14,7 +14,7 @@
 /* Hallmark · waive 79 · the owner asked for the whole first screen in blue; the head is centred in it, so the space above and below is even */
 /* Hallmark · waive 80 · the owner asked for a line drawing of Holanda in the hero, after a reference she sent */
 /* Hallmark · waive 42 · wordmark, four anchors and the Contactar action · the anchors are the page's existing wiring and the owner kept them */
-@import url("./tokens.css?v=46");
+@import url("./tokens.css?v=47");
 @import url("./base.css?v=46");
 
 ul, ol { list-style: none; margin: 0; padding: 0; }
@@ -173,11 +173,11 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
 .who { border: 0; padding: 0; margin: 0; }
 .who legend, .field label { font-weight: 600; color: var(--color-ink); padding: 0; margin-bottom: var(--space-2xs); }
 .who-options { display: flex; gap: var(--space-xs); flex-wrap: wrap; }
-.who-options label { display: inline-flex; align-items: center; gap: var(--space-2xs); padding: var(--space-xs) var(--space-md); border: 1px solid var(--color-muted); border-radius: 8px; cursor: pointer; min-height: 44px; }
+.who-options label { display: inline-flex; align-items: center; gap: var(--space-2xs); padding: var(--space-xs) var(--space-md); border: 1px solid var(--color-muted); border-radius: 0; cursor: pointer; min-height: 44px; }
 .who-options label:has(input:checked) { border-color: var(--color-ink); background: var(--color-paper-2); }
 .who-options input { accent-color: var(--color-ink); margin: 0; }
 .field { display: grid; }
-.field input, .field textarea { font: inherit; color: var(--color-ink); background: var(--color-paper); border: 1px solid var(--color-muted); border-radius: 8px; padding: var(--space-xs) var(--space-sm); min-height: 48px; width: 100%; box-sizing: border-box; }
+.field input, .field textarea { font: inherit; color: var(--color-ink); background: var(--color-paper); border: 1px solid var(--color-muted); border-radius: 0; padding: var(--space-xs) var(--space-sm); min-height: 48px; width: 100%; box-sizing: border-box; }
 .field textarea { resize: vertical; }
 .field input:focus-visible, .field textarea:focus-visible, .who-options label:has(input:focus-visible) { outline: 2px solid var(--color-ink); outline-offset: 2px; }
 .optional { font-weight: 400; color: var(--color-muted); }
