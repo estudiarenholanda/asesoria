@@ -282,3 +282,5 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
 .plans-box { margin-top: var(--space-xl); }
 .plans-box:not([hidden]) { animation: cal-in var(--dur-long) var(--ease-out); }
 @media (prefers-reduced-motion: reduce) { .plans-box:not([hidden]) { animation: none; } }
+.btn-big { white-space: nowrap; }
+@media (max-width: 47.99rem) { .btn-big { padding-inline: var(--space-xl); } }
