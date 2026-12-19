@@ -364,3 +364,13 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
 }
 @media (min-width: 60.01rem) and (max-width: 75rem) { .nav { gap: var(--space-md); } .top-row .brand { font-size: 1.25rem; } }
 @media (min-width: 60.01rem) and (max-width: 68rem) { .nav a[href="#por-que"] { display: none; } }
+
+/* opiniones */
+.quotes{list-style:none;padding:0;margin:var(--space-xl) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-xl)}
+.quote{border-top:2px solid var(--color-steel);padding-top:var(--space-lg);display:flex;flex-direction:column}
+.quote blockquote{margin:0;flex:1}
+.quote blockquote p{font-family:var(--font-display);font-style:italic;font-size:1.375rem;line-height:1.4;color:var(--color-ink)}
+.quote blockquote p::before{content:"“";display:block;font-size:3.5rem;line-height:.8;color:var(--color-accent);font-style:normal}
+.quote-who{margin-top:var(--space-lg)}.quote-who strong{display:block;color:var(--color-ink);font-weight:600}.quote-who span{display:block;color:var(--color-muted);font-size:var(--text-sm)}
+@media (max-width:47.99rem){.quotes{grid-template-columns:minmax(0,1fr);gap:var(--space-lg)}.quote blockquote p{font-size:1.125rem}}
+.quotes-note { margin-top: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
