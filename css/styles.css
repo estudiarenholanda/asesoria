@@ -163,9 +163,12 @@ summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
 
 /* contact: intro on the left, booking form on the right */
-.contact { padding-block: var(--section-gap-s); background: var(--color-paper-3); }
+.contact { position: relative; padding-block: var(--section-gap-s); background: var(--color-ink) url("../assets/contacto.jpg") center / cover no-repeat; }
+.contact::before { content: ""; position: absolute; inset: 0; background: color-mix(in oklab, var(--color-ink) 62%, transparent); }
+.contact > * { position: relative; }
+.contact-intro h2, .contact-intro p { color: var(--color-on-ink); }
 .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-2xl); align-items: start; }
-.contact-intro p { color: var(--color-ink-2); font-size: var(--text-lead); margin-top: var(--space-md); max-width: 36ch; }
+.contact-intro p { font-size: var(--text-lead); margin-top: var(--space-md); max-width: 36ch; }
 .book { background: var(--color-paper); border-radius: var(--radius-card); padding: var(--space-xl); box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-ink) 16%, transparent); display: grid; gap: var(--space-md); }
 .who { border: 0; padding: 0; margin: 0; }
 .who legend, .field label { font-weight: 600; color: var(--color-ink); padding: 0; margin-bottom: var(--space-2xs); }
