@@ -1,7 +1,7 @@
-/* Hallmark · shape: the route, from first call to arrival · genre: playful · theme: custom · redesign: full · job: book · idea: "one red line runs through a light blue block like the trip from Spain to Holanda, and the page follows that route" · vibe: "Dutch blue and red, heavy tight type"
- * paper: #ffffff · accent: oklch(49% 0.18 24) · display: Rethink Sans · body: Figtree · hero: a full-width light blue block, the head huge and centred by the owner's request, the route line crossing it · nav: wordmark, four anchors, one red action · footer: one row, names and three links, light · imagery: the route line (a drawn path, not a picture), no photographs by the owner's choice · signature: the red route across the hero
+/* Hallmark · shape: the route, from first call to arrival · genre: playful · theme: custom · redesign: full · job: book · idea: "a light blue block carries the one promise, then the page walks the route from first call to arrival" · vibe: "Dutch blue and red, heavy tight type"
+ * paper: #ffffff · accent: oklch(49% 0.18 24) · display: Rethink Sans · body: Figtree · hero: a full-width light blue block, the head huge and centred by the owner's request · nav: wordmark, four anchors, one red action · footer: one row, names and three links, light · imagery: none, no photographs by the owner's choice · signature: the headline set huge in the light blue block
  * axes: light/grotesk-heavy/chromatic-red · posture: Banner · contrast: pass · fold: pass · surface: absolute · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S3 R4 V5 · weakest: S, no photographs of the owners yet; the route line ties the look to the move itself and the owners chose no photographs, so the people section is set in type */
+/* Hallmark · pre-emit critique: P4 H5 E4 S3 R4 V5 · weakest: S, no photographs of the owners yet; the owners chose no photographs, so the people section is set in type */
 /* Hallmark · waive 7b · paper is #ffffff by the owner's request · the owner asked for true white and no tinted surfaces on this page */
 /* Hallmark · waive 77 · the legal pages are long documents of terms · privacidad and condiciones hold legal terms that read as one column of text */
 /* Hallmark · waive 78 · legal pages set their heads as document headings · privacidad and condiciones are long documents, not sections */
@@ -32,10 +32,8 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .text-link:hover { text-decoration-thickness: 2px; }
 .text-link:active, .nav a:active, .foot a:active { opacity: 0.7; }
 
-/* hero: the light blue block and the route */
+/* hero: the light blue block */
 .hero-block { position: relative; overflow: hidden; background: var(--color-paper-2); border-radius: var(--radius-card); padding: var(--space-3xl) var(--space-2xl) var(--space-2xl); min-height: 560px; display: flex; align-items: center; justify-content: center; text-align: center; }
-.route { position: absolute; inset: 0; width: 100%; height: 100%; }
-.route path { fill: none; stroke: var(--color-accent); stroke-width: 44; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .hero-text { position: relative; z-index: var(--z-base); max-width: 720px; margin-inline: auto; }
 h1 { font-size: clamp(3.25rem, 7.4vw, 7.5rem); font-weight: 800; line-height: 0.92; letter-spacing: var(--tracking-display); color: var(--color-ink); max-width: 11ch; margin-inline: auto; }
 .lead { font-size: var(--text-lead); color: var(--color-ink); margin: var(--space-lg) auto 0; max-width: 34ch; }
@@ -125,8 +123,7 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
 @media (max-width: 60rem) {
   .nav a:not(.btn) { display: none; }
   .hero-block { padding: var(--space-2xl) var(--space-lg) var(--space-xl); min-height: 480px; }
-  .route { display: none; }
-  .steps { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .steps { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .plans, .people, .faq { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .list-two { grid-template-columns: minmax(0, 1fr); }
   .contact-block { padding: var(--space-xl) var(--space-lg); }
