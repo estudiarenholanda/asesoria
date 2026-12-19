@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=55">
+<link rel="stylesheet" href="css/styles.css?v=56">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 30V12l6-6 6 6 6-6 6 6v18z' fill='%23669BBC' stroke='%23003049' stroke-width='2'/%3E%3Crect x='13' y='21' width='6' height='9' fill='%23C1121F'/%3E%3C/svg%3E">
 <script data-goatcounter="https://estudiarenholanda.goatcounter.com/count" async src="assets/count.js"></script>
 </head>
@@ -163,7 +163,12 @@
 
 <section class="section section-soft" id="paquetes">
   <div class="container">
-    <h2>Elige cuánta ayuda necesitas</h2>
+    <div class="plans-head">
+      <h2>Elige cuánta ayuda necesitas</h2>
+      <p>Tres opciones, desde una llamada gratis hasta acompañarte en todo el proceso.</p>
+      <button class="btn btn-big plans-toggle" type="button" aria-expanded="true" aria-controls="plans-box">Ver paquetes</button>
+    </div>
+    <div class="plans-box" id="plans-box">
     <div class="plans">
       <article class="plan plan-call">
         <header class="plan-top"><h3>Llamada gratis</h3><p>Primer contacto</p></header>
@@ -219,6 +224,7 @@
       </article>
     </div>
     <p class="note"><strong>Ningún paquete incluye buscar piso por ti.</strong> Sí te explicamos qué ofertas hay y cómo buscar.</p>
+    </div>
   </div>
 </section>
 
@@ -415,6 +421,25 @@
     now.appendChild(tag);
     select(now);
   }
+})();
+</script>
+<script>
+(function () {
+  // Paquetes: cerrados hasta que se pulsa "Ver paquetes". Sin JS se ven siempre.
+  var btn = document.querySelector('.plans-toggle');
+  var box = document.getElementById('plans-box');
+  if (!btn || !box) return;
+  function set(open) {
+    box.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? 'Ocultar paquetes' : 'Ver paquetes';
+  }
+  set(location.hash === '#paquetes');
+  btn.addEventListener('click', function () { set(box.hidden); });
+  document.querySelectorAll('a[href="#paquetes"]').forEach(function (a) {
+    a.addEventListener('click', function () { set(true); });
+  });
+  window.addEventListener('hashchange', function () { if (location.hash === '#paquetes') set(true); });
 })();
 </script>
 </body>

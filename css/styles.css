@@ -273,3 +273,12 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
   .cal-panels { min-height: 18rem; }
 }
 @media (prefers-reduced-motion: reduce) { .cal-panel:not([hidden]) { animation: none; } .cal-dot { transition: none; } }
+
+/* paquetes: closed behind one large button */
+.plans-head { text-align: center; }
+.plans-head h2 { margin-inline: auto; }
+.plans-head p { color: var(--color-ink-2); margin: var(--space-sm) auto 0; max-width: none; }
+.btn-big { margin-top: var(--space-lg); border: 0; font-family: inherit; font-size: var(--text-xl); padding: var(--space-md) var(--space-3xl); cursor: pointer; }
+.plans-box { margin-top: var(--space-xl); }
+.plans-box:not([hidden]) { animation: cal-in var(--dur-long) var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .plans-box:not([hidden]) { animation: none; } }
