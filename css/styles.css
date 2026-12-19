@@ -639,3 +639,5 @@ p:not([class]), .section-lead, #por-que-nosotros .section-lead, .why p, .steps p
   .unis-note { font-size: 0.75rem; }
   .unis-track { animation-duration: 28s; }
 }
+.uni-logo.l-mid { height: 4rem; }
+@media (max-width: 40rem) { .uni-logo.l-mid { height: 2.75rem; } }
