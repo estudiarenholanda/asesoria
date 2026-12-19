@@ -42,7 +42,7 @@ html { font-size: 93.75%; }
 .text-link:active, .nav a:active, .foot a:active { opacity: 0.7; }
 
 /* hero: the whole first screen in light blue, edge to edge */
-.hero { position: relative; background: var(--color-ink) url("../assets/portada.jpg") center / cover no-repeat; }
+.hero { position: relative; background: var(--color-ink) url("../assets/portada.jpg?v=2") center / cover no-repeat; }
 .hero::before { content: ""; position: absolute; inset: 0; background: color-mix(in oklab, var(--color-ink) 58%, transparent); }
 .hero > * { position: relative; }
 .hero :focus-visible { outline-color: var(--color-on-ink); }
