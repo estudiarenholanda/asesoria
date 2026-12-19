@@ -511,3 +511,41 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
 .bars-in .bar-val { transition-delay: 1500ms; }
 .case h3 { margin-top: 0; }
 .case .case-tag { margin-top: var(--space-2xs); }
+/* Cifras v2: un dato distinto en cada barra */
+.stats { align-items: stretch; }
+.stats-text { align-self: end; }
+.bars { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; height: 26rem; }
+.bar-item .bar { height: var(--h); }
+.bars-wait .bar { height: var(--h); }
+.bar-c1 .bar { background: var(--color-steel); }
+.bar-c2 .bar { background: var(--color-lava); }
+.bar-c3 .bar { background: var(--color-ink); }
+.bar-c4 .bar { background: var(--color-accent); }
+.bar-val { left: var(--space-md); right: var(--space-md); top: var(--space-md); display: flex; flex-direction: column; gap: var(--space-2xs); }
+.bar-num { font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1; white-space: nowrap; }
+.bar-lab { font-family: var(--font-body); font-size: var(--text-sm); line-height: 1.35; color: var(--color-on-ink); }
+.bars-in .bar-item:nth-child(2) .bar { transition-delay: 200ms; }
+.bars-in .bar-item:nth-child(3) .bar { transition-delay: 400ms; }
+.bars-in .bar-item:nth-child(4) .bar { transition-delay: 600ms; }
+@media (max-width: 40rem) {
+  .bars { grid-template-columns: minmax(0, 1fr); height: auto; gap: 0; }
+  .bar-item { height: auto; }
+  .bar-item .bar, .bars-wait .bar { height: auto; width: var(--h); min-height: 4.5rem; transform-origin: left; }
+  .bars-wait .bar { transform: scaleX(0); }
+  .bars-in .bar { transform: scaleX(1); }
+  .bar-val { position: static; padding: var(--space-sm); }
+  .bar-num { font-size: 1.375rem; }
+  .bar-lab { font-size: 0.75rem; }
+  .bar-item:nth-child(1) .bar { width: 64%; }
+  .bar-item:nth-child(2) .bar { width: 76%; }
+  .bar-item:nth-child(3) .bar { width: 88%; }
+  .bar-item:nth-child(4) .bar { width: 100%; }
+}
+.bar-c1 .bar-num, .bar-c1 .bar-lab { color: var(--color-ink); }
+.bar-lab { hyphens: auto; overflow-wrap: anywhere; }
+@media (min-width: 40.01rem) and (max-width: 75rem) {
+  .stats { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-xl); }
+  .bar-val { left: var(--space-sm); right: var(--space-sm); top: var(--space-sm); }
+}
+.bar-lab { hyphens: manual; overflow-wrap: normal; }
+@media (min-width: 40.01rem) and (max-width: 75rem) { .bar-lab { font-size: var(--text-xs); } .bar-val { left: var(--space-xs); right: var(--space-2xs); } }
