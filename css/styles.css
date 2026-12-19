@@ -52,8 +52,8 @@ h3 { font-size: var(--text-title); font-weight: 800; letter-spacing: -0.025em; c
 .head-row h2 { margin-bottom: 0; }
 .head-row p { color: var(--color-ink-2); font-size: var(--text-sm); }
 
-/* reasons: four facts, set as figures */
-.reasons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
+/* reasons: five facts, set as figures */
+.reasons { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
 .reasons li { border-top: 3px solid var(--color-ink); padding-top: var(--space-lg); }
 .reason-figure { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.5rem, 3.6vw, 3.5rem); line-height: 1; letter-spacing: var(--tracking-display); color: var(--color-blue); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .reasons h3 { margin-top: var(--space-md); }
