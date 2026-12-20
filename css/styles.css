@@ -754,7 +754,7 @@ p:not([class]), .section-lead, #por-que-nosotros .section-lead, .why p, .steps p
 }
 
 /* Quiénes somos: dos fichas lado a lado */
-#nosotros .statement { text-align: left; margin-inline: 0; margin-bottom: var(--space-xl); }
+#nosotros .statement { text-align: center; margin-inline: auto; margin-bottom: var(--space-xl); }
 #nosotros .people { gap: var(--space-md); }
 #nosotros .person { background: var(--color-paper-2); padding: var(--space-lg); }
 #nosotros .person p { margin-inline: 0; }
