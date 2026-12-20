@@ -774,3 +774,5 @@ p:not([class]), .section-lead, #por-que-nosotros .section-lead, .why p, .steps p
   .fotos-strip { overflow-x: auto; }
   .fotos-list[aria-hidden="true"] { display: none; }
 }
+.fotos-list img { aspect-ratio: 1; object-fit: cover; height: 18rem; width: 18rem; }
+@media (max-width: 40rem) { .fotos-list img { height: 10rem; width: 10rem; } }
