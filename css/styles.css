@@ -738,16 +738,18 @@ p:not([class]), .section-lead, #por-que-nosotros .section-lead, .why p, .steps p
 @media (max-width: 40rem) { .fotos-list img { height: 10rem; width: 10rem; } }
 
 /* En qué te ayudamos: tarjetas escalonadas */
-.stages { gap: var(--space-md); align-items: start; }
+.stages { gap: var(--space-md); align-items: stretch; }
 .stage { display: flex; flex-direction: column; background: var(--color-paper-2); padding: var(--space-md) var(--space-lg); }
-.stage:nth-child(2) { margin-top: var(--space-xl); }
-.stage:nth-child(3) { margin-top: calc(var(--space-xl) * 2); }
+@media (min-width: 48rem) {
+  .stages { padding-bottom: calc(var(--space-xl) * 2); }
+  .stage:nth-child(2) { transform: translateY(var(--space-xl)); }
+  .stage:nth-child(3) { transform: translateY(calc(var(--space-xl) * 2)); }
+}
 .stage h3 { border-bottom: 0; padding-bottom: 0; font-size: clamp(1.5rem, 2vw + 0.2rem, 2.5rem); line-height: 1.1; white-space: nowrap; }
 .stage-num { display: block; font-family: var(--font-body); font-size: var(--text-md); line-height: 1; color: var(--color-muted); margin-bottom: var(--space-sm); font-variant-numeric: lining-nums tabular-nums; }
 .stage ul { margin-top: var(--space-md); }
 .stage li { padding-block: var(--space-xs); color: var(--color-ink-2); border-top: 1px solid color-mix(in oklab, var(--color-ink) 12%, transparent); }
 @media (max-width: 47.99rem) {
-  .stage:nth-child(2), .stage:nth-child(3) { margin-top: 0; }
   .stage { padding: var(--space-sm) var(--space-md); }
   .stage h3 { font-size: 1.5rem; }
   .stage ul { margin-top: var(--space-sm); }
