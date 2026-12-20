@@ -226,26 +226,6 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
   .plan { padding: var(--space-lg); }
   }
 
-/* nosotros: dark band in the palette navy */
-#nosotros { background: var(--color-ink); }
-#nosotros h2, #nosotros h3 { color: var(--color-on-ink); }
-#nosotros .role { color: var(--color-on-ink-soft); }
-#nosotros .person p:not(.role) { color: var(--color-on-ink); }
-#nosotros a { color: var(--color-on-ink); }
-#nosotros :focus-visible { outline-color: var(--color-on-ink); }
-
-/* nosotros: text on navy at the left, the owner's Amsterdam photo fading in from the right */
-#nosotros { position: relative; overflow: hidden; }
-#nosotros::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 58%; background: url("../assets/amsterdam.jpg") center / cover no-repeat; -webkit-mask-image: linear-gradient(to right, transparent 0%, var(--color-ink) 55%); mask-image: linear-gradient(to right, transparent 0%, var(--color-ink) 55%); }
-#nosotros > .container { position: relative; z-index: 1; }
-#nosotros .statement { text-align: left; margin-inline: 0; }
-#nosotros .people { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); max-width: 34rem; margin-top: var(--space-xl); text-align: left; }
-#nosotros .person p { margin-inline: 0; }
-@media (max-width: 47.99rem) {
-  #nosotros { padding-top: 0; }
-  #nosotros::after { inset: 0 0 auto 0; width: 100%; height: 320px; -webkit-mask-image: linear-gradient(to bottom, var(--color-ink) 40%, transparent 100%); mask-image: linear-gradient(to bottom, var(--color-ink) 40%, transparent 100%); }
-  #nosotros > .container { padding-top: 260px; }
-}
 
 
 /* paquetes: closed behind one large button */
@@ -281,8 +261,6 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
   .stage li { padding-block: var(--space-2xs); }
   .stages { gap: var(--space-lg); }
   .stage ul { margin-top: var(--space-xs); }
-  #nosotros::after { height: 220px; }
-  #nosotros > .container { padding-top: 192px; }
   .why p { margin-top: var(--space-3xs); }
   .why { gap: var(--space-lg); }
   .why li { border-top-width: 2px; padding-top: var(--space-md); }
@@ -342,8 +320,6 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
   .plan-amount { font-size: 1.5rem; }
   .btn-big { font-size: var(--text-lg); padding: var(--space-sm) var(--space-xl); }
   summary { padding-block: var(--space-sm); }
-  #nosotros::after { height: 180px; }
-  #nosotros > .container { padding-top: 152px; }
   .person h3 { font-size: 1.25rem; }
   .book { padding: var(--space-md); }
   .field input, .field textarea { padding: var(--space-xs) var(--space-sm); }
@@ -461,7 +437,6 @@ details p { color: var(--color-ink-2); padding-bottom: var(--space-lg); }
 
 /* Bios: recorrido */
 .route { margin-top: var(--space-sm); font-size: var(--text-sm); }
-#nosotros .person p.route { color: var(--color-on-ink-soft); }
 
 @media (max-width: 60rem) {
   .stats, .cities, .week-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
@@ -777,3 +752,22 @@ p:not([class]), .section-lead, #por-que-nosotros .section-lead, .why p, .steps p
   .stage h3 { font-size: 1.5rem; }
   .stage ul { margin-top: var(--space-lg); }
 }
+
+/* Quiénes somos: dos fichas lado a lado */
+#nosotros .statement { text-align: left; margin-inline: 0; margin-bottom: var(--space-xl); }
+#nosotros .people { gap: var(--space-md); }
+#nosotros .person { background: var(--color-paper-2); padding: var(--space-lg); }
+#nosotros .person p { margin-inline: 0; }
+#nosotros .person .route { color: var(--color-muted); }
+@media (max-width: 47.99rem) { #nosotros .people { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 40rem) { #nosotros .person { padding: var(--space-md); } }
+
+/* En qué te ayudamos: foto de Ámsterdam de fondo */
+#servicios { position: relative; padding-block: var(--space-3xl); background: url("../assets/amsterdam.jpg") center / cover no-repeat; }
+#servicios::before { content: ""; position: absolute; inset: 0; background: var(--color-ink); opacity: 0.62; }
+#servicios > .container { position: relative; }
+#servicios h2, #servicios .container > p { color: var(--color-on-ink); }
+#servicios .stage { background: var(--color-paper); }
+@media (max-width: 40rem) { #servicios { padding-block: var(--space-2xl); } }
+#servicios .stages-note strong { color: var(--color-on-ink); }
+#nosotros .person p { max-width: none; }
