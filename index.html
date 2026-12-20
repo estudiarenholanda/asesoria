@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Franklin:wght@300;400&family=Mukta+Vaani:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=85">
+<link rel="stylesheet" href="css/styles.css?v=87">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 30V12l6-6 6 6 6-6 6 6v18z' fill='%23669BBC' stroke='%23003049' stroke-width='2'/%3E%3Crect x='13' y='21' width='6' height='9' fill='%23C1121F'/%3E%3C/svg%3E">
 <script data-goatcounter="https://estudiarenholanda.goatcounter.com/count" async src="assets/count.js"></script>
 </head>
@@ -257,9 +257,9 @@
 <section class="section section-tight" id="servicios">
   <div class="container">
     <h2>En qué te ayudamos</h2>
-    <div class="stages">
+    <div class="stages" data-checks>
       <div class="stage">
-        <h3>Antes de solicitar</h3>
+        <h3><span class="stage-num" aria-hidden="true">1</span>Antes de solicitar</h3>
         <ul>
           <li>Universidad y plazos</li>
           <li>Numerus fixus</li>
@@ -268,7 +268,7 @@
         </ul>
       </div>
       <div class="stage">
-        <h3>Antes de mudarte</h3>
+        <h3><span class="stage-num" aria-hidden="true">2</span>Antes de mudarte</h3>
         <ul>
           <li>Beca DUO</li>
           <li>Seguro médico y zorgtoeslag</li>
@@ -276,7 +276,7 @@
         </ul>
       </div>
       <div class="stage">
-        <h3>Al llegar</h3>
+        <h3><span class="stage-num" aria-hidden="true">3</span>Al llegar</h3>
         <ul>
           <li>Empadronamiento y BSN</li>
           <li>DigiD y cuenta bancaria</li>
@@ -644,6 +644,14 @@
     });
   });
 })();
+</script>
+<script>
+(function(){var box=document.querySelector('[data-checks]');if(!box||!('IntersectionObserver' in window))return;
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+box.querySelectorAll('li').forEach(function(li,i){li.style.setProperty('--i',i);});
+box.classList.add('anim');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){box.classList.add('is-in');io.disconnect();}});},{threshold:0.3});
+io.observe(box);})();
 </script>
 </body>
 </html>
