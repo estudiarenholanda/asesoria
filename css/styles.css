@@ -773,3 +773,13 @@ p:not([class]), .section-lead, #por-que-nosotros .section-lead, .why p, .steps p
 @media (max-width: 40rem) { #servicios { padding-block: var(--space-2xl); } }
 #servicios .stages-note strong { color: var(--color-on-ink); }
 #nosotros .person p { max-width: none; }
+
+/* Franja de presentación debajo de la portada */
+.intro { position: relative; overflow: hidden; background: var(--color-ink); color: var(--color-on-ink); padding-block: var(--space-3xl); }
+.intro-mark { position: absolute; top: var(--space-md); left: 0; margin: 0; white-space: nowrap; font-family: var(--font-display); font-size: clamp(4rem, 11vw, 9rem); line-height: 1; color: transparent; -webkit-text-stroke: 1.5px color-mix(in oklab, var(--color-on-ink) 30%, transparent); pointer-events: none; user-select: none; }
+.intro-mark span { margin-right: 0.4em; }
+.intro .container { position: relative; padding-top: clamp(2.5rem, 6vw, 4.5rem); }
+.intro h2 { color: var(--color-on-ink); margin-bottom: var(--space-lg); }
+.intro p:not(.intro-mark) { color: var(--color-on-ink); max-width: none; }
+.intro p + p { margin-top: var(--space-sm); }
+@media (max-width: 40rem) { .intro { padding-block: var(--space-2xl); } .intro .container { padding-top: 2.5rem; } }
