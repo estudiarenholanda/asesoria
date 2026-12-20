@@ -702,3 +702,13 @@ p:not([class]), .section-lead, #por-que-nosotros .section-lead, .why p, .steps p
 @media (prefers-reduced-motion: reduce) { .why-rot.ready .why li { transition: none; transform: none; } }
 .why-rot.ready .why h3 { font-size: clamp(1.5rem, 1vw + 1.1rem, 2rem); }
 @media (max-width: 40rem) { .why-rot.ready .why li { text-align: left; } .why-rot.ready .why h3 { font-size: 1.25rem; } .why-ctr { justify-content: flex-start; margin-top: var(--space-lg); } .why-dot { width: 2.5rem; } }
+
+/* Cuenta atrás de plazos */
+.deadline { background: var(--color-paper-2); border-bottom: 1px solid var(--color-rule); }
+.deadline-row { display: flex; align-items: center; gap: var(--space-xl); padding-block: var(--space-lg); }
+.deadline-num { flex: none; font-family: var(--font-display); color: var(--color-ink); font-size: var(--text-xl); line-height: 1; white-space: nowrap; }
+.deadline-num [data-dl-days] { font-size: 3.25rem; color: var(--color-accent); font-variant-numeric: lining-nums tabular-nums; }
+.deadline-text p { color: var(--color-ink); }
+.deadline-text .deadline-small { color: var(--color-muted); margin-top: var(--space-3xs); }
+.deadline-small a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 0.18em; }
+@media (max-width: 40rem) { .deadline-row { flex-direction: column; align-items: flex-start; gap: var(--space-2xs); padding-block: var(--space-md); } .deadline-num [data-dl-days] { font-size: 2.5rem; } }

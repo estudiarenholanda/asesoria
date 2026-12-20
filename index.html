@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Franklin:wght@300;400&family=Mukta+Vaani:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=90">
+<link rel="stylesheet" href="css/styles.css?v=91">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 30V12l6-6 6 6 6-6 6 6v18z' fill='%23669BBC' stroke='%23003049' stroke-width='2'/%3E%3Crect x='13' y='21' width='6' height='9' fill='%23C1121F'/%3E%3C/svg%3E">
 <script data-goatcounter="https://estudiarenholanda.goatcounter.com/count" async src="assets/count.js"></script>
 </head>
@@ -50,6 +50,16 @@
         <p class="actions"><a class="btn" href="#contactar">Reservar llamada gratis</a></p>
         <p class="hero-note">La llamada dura 30 minutos.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="deadline" id="plazo" aria-label="Próximo plazo" hidden>
+  <div class="container deadline-row">
+    <p class="deadline-num"><span data-dl-days>0</span> <span data-dl-unit>días</span></p>
+    <div class="deadline-text">
+      <p data-dl-text>para el próximo plazo de Studielink.</p>
+      <p class="deadline-small">Cada carrera puede tener su propia fecha. <a href="#contactar">Lo miramos contigo</a>.</p>
     </div>
   </div>
 </section>
@@ -685,6 +695,22 @@ if(reduce){btn.hidden=true;wrap.classList.add('static');}
 wrap.classList.add('ready');go(0,false);setPaused(paused);
 if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){seen=e.isIntersecting;setPaused(paused);});},{threshold:0.5}).observe(wrap);}else{seen=true;setPaused(paused);}
 })();
+</script>
+<script>
+(function(){var box=document.getElementById('plazo');if(!box)return;
+var now=new Date(),y=now.getUTCFullYear();
+function list(y){return [
+ {t:Date.UTC(y,0,15,22,59),txt:'para que cierre el plazo de las carreras con numerus fixus (15 de enero, en Studielink).'},
+ {t:Date.UTC(y,4,1,21,59),txt:'para que cierre el plazo general de los grados (1 de mayo, en Studielink).'}];}
+var all=list(y).concat(list(y+1)),next=null;
+for(var i=0;i<all.length;i++){if(all[i].t>now.getTime()){next=all[i];break;}}
+if(!next)return;
+var days=Math.ceil((next.t-now.getTime())/86400000);
+box.querySelector('[data-dl-days]').textContent=days;
+box.querySelector('[data-dl-unit]').textContent=days===1?'día':'días';
+box.querySelector('[data-dl-text]').textContent=next.txt;
+box.querySelector('.deadline-num').insertAdjacentText('afterbegin',days===1?'Queda ':'Quedan ');
+box.hidden=false;})();
 </script>
 </body>
 </html>
