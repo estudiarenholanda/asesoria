@@ -679,3 +679,6 @@ p:not([class]), .section-lead, #por-que-nosotros .section-lead, .why p, .steps p
 @media (max-width: 40rem) { .stage { padding: var(--space-lg) var(--space-md) var(--space-md); } .stage li { padding-block: var(--space-xs); } }
 .stage h3 { font-size: clamp(1.25rem, 1.1vw + 0.85rem, 2rem); white-space: nowrap; }
 @media (max-width: 40rem) { .stage h3 { font-size: 1.25rem; } }
+/* Menos hueco entre las tarjetas y el mapa */
+#por-que { padding-bottom: var(--space-xl); }
+#ciudades { padding-top: var(--space-xl); }
