@@ -655,3 +655,11 @@ p:not([class]), .section-lead, #por-que-nosotros .section-lead, .why p, .steps p
 .city dd a:hover { text-decoration-thickness: 2px; }
 /* Fichas de ciudad: todo el texto del mismo tamaño menos el título */
 .city-kind, .city-intro, .city-facts dt, .city-facts dd { font-size: var(--text-md); }
+/* Todo el texto del mismo tamaño, menos títulos y subtítulos */
+.nav a:not(.btn), .nav .btn, .btn-small, .btn-big, .plan-btn, .hero-note, .head-row p, .rcard-body p, .reasons-note,
+.steps p, .role, summary, .faq p, .contact-intro p, .book-status, .foot-row, .legal .updated,
+.quote blockquote p, .quote-who, .quotes-note, .small-note, .city-tag, .case-quote, .case-tag, .case-now span, .route,
+.unis-title, .unis-note, .city-map .city-name, .field label, .field input, .field textarea, .plan li, .plan p { font-size: var(--text-md); }
+.quote blockquote p, .case-quote { line-height: 1.55; }
+.quote-who span { font-size: var(--text-md); }
+.city-intro, .city-kind { max-width: none; }
