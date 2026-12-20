@@ -758,3 +758,19 @@ p:not([class]), .section-lead, #por-que-nosotros .section-lead, .why p, .steps p
 @media (max-width: 23.5rem) { .plan .plan-amount { font-size: 1.375rem; } }
 .plans-head > p { font-family: var(--font-sub); font-weight: 300; font-size: var(--text-lead); color: var(--color-ink-2); }
 @media (max-width: 47.99rem) { .plans-head > p { font-size: var(--text-md); } }
+
+/* Cinta de fotos (al revés que los logos) */
+.fotos { padding-block: var(--space-2xl); overflow: hidden; }
+.fotos-strip { overflow: hidden; }
+.fotos-track { display: flex; width: max-content; animation: fotos-move 70s linear infinite; }
+.fotos-list { display: flex; gap: var(--space-sm); padding-right: var(--space-sm); flex: none; }
+.fotos-list li { flex: none; }
+.fotos-list img { display: block; height: 20rem; width: auto; }
+@keyframes fotos-move { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.fotos-strip:hover .fotos-track { animation-play-state: paused; }
+@media (max-width: 40rem) { .fotos { padding-block: var(--space-lg); } .fotos-list img { height: 11rem; } .fotos-list { gap: var(--space-xs); padding-right: var(--space-xs); } .fotos-track { animation-duration: 50s; } }
+@media (prefers-reduced-motion: reduce) {
+  .fotos-track { animation: none; width: auto; }
+  .fotos-strip { overflow-x: auto; }
+  .fotos-list[aria-hidden="true"] { display: none; }
+}
