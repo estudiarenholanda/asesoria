@@ -455,19 +455,6 @@
   </div>
 </section>
 
-<section class="section" id="por-que-nosotros">
-  <div class="container">
-    <h2>¿Por qué nosotros?</h2>
-    <p class="section-lead">Sabemos que mudarte a otro país para estudiar puede ser difícil: papeles en otro idioma, plazos que no conoces y muchas dudas a la vez. Por eso hemos empezado esto.</p>
-    <ul class="why" data-rotator>
-      <li><h3>Lo hemos vivido</h3><p>Nos mudamos a los Países Bajos para estudiar y pasamos por los mismos trámites que vas a hacer tú. Sabemos dónde te vas a atascar porque nos atascamos nosotros.</p></li>
-      <li><h3>Grado, máster y prácticas</h3><p>Entre los dos hemos pasado por un grado, un máster y unas prácticas en los Países Bajos. Te podemos ayudar en cada etapa, no solo con la llegada.</p></li>
-      <li><h3>Sabemos lo que es venir desde España</h3><p>Sabemos lo que los Países Bajos te van a pedir si vienes de España: el Bachillerato, la selectividad, la Tarjeta Sanitaria Europea… Te lo explicamos en español, con calma, y respondemos todas tus dudas, aunque te parezcan pequeñas.</p></li>
-      <li><h3>Seguimos ahí</h3><p>Cuando ya estés en los Países Bajos, puedes seguir escribiéndonos si te surge una duda o te llega una carta que no entiendes.</p></li>
-    </ul>
-  </div>
-</section>
-
 <section class="section section-soft" id="nosotros">
   <div class="container">
     <h2 class="statement"><span class="h1-line">Dos estudiantes</span> <span class="h1-line">que ya lo han vivido</span></h2>
@@ -755,39 +742,6 @@ box.querySelectorAll('li').forEach(function(li,i){li.style.setProperty('--i',i);
 box.classList.add('anim');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){box.classList.add('is-in');io.disconnect();}});},{threshold:0.3});
 io.observe(box);})();
-</script>
-<script>
-(function(){var ul=document.querySelector('[data-rotator]');if(!ul)return;
-var items=[].slice.call(ul.children);if(items.length<2)return;
-var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var box=document.createElement('div');box.className='why-tabs';
-var list=document.createElement('div');list.className='why-list';list.setAttribute('role','tablist');
-var panel=document.createElement('div');panel.className='why-panel';
-var btn=document.createElement('button');btn.type='button';btn.className='why-pause';btn.textContent='Pausar';
-var tabs=[],texts=[],cur=0,paused=reduce,seen=false;
-items.forEach(function(li,i){
-  var title=li.querySelector('h3').textContent,body=li.querySelector('p').innerHTML,n=('0'+(i+1)).slice(-2);
-  var words=li.textContent.trim().split(/\s+/).length;
-  var t=document.createElement('button');t.type='button';t.className='why-tab';t.id='why-t'+i;t.setAttribute('role','tab');t.setAttribute('aria-controls','why-p'+i);
-  t.innerHTML='<span class="why-bar" aria-hidden="true"><span></span></span><span class="why-n">'+n+'</span><span>'+title+'</span>';
-  t.style.setProperty('--dur',Math.round(4000+words*260)+'ms');
-  t.addEventListener('click',function(){go(i);});
-  t.querySelector('.why-bar span').addEventListener('animationend',function(){if(i===cur)go((cur+1)%items.length);});
-  var d=document.createElement('div');d.className='why-text';d.id='why-p'+i;d.setAttribute('role','tabpanel');d.setAttribute('aria-labelledby','why-t'+i);
-  d.innerHTML='<p class="why-text-n" aria-hidden="true">'+n+'</p><h3>'+title+'</h3><p>'+body+'</p>';
-  list.appendChild(t);panel.appendChild(d);tabs.push(t);texts.push(d);
-});
-list.appendChild(btn);box.appendChild(list);box.appendChild(panel);
-ul.parentNode.insertBefore(box,ul);ul.hidden=true;
-list.addEventListener('keydown',function(e){var k=e.key;if(k!=='ArrowDown'&&k!=='ArrowUp'&&k!=='ArrowRight'&&k!=='ArrowLeft')return;e.preventDefault();var n=(cur+((k==='ArrowDown'||k==='ArrowRight')?1:-1)+items.length)%items.length;go(n);tabs[n].focus();});
-function go(n){cur=n;tabs.forEach(function(t,i){var on=i===n;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;var s=t.querySelector('.why-bar span');s.style.animation='none';void s.offsetWidth;s.style.animation='';});
-  texts.forEach(function(d,i){d.classList.toggle('on',i===n);d.setAttribute('aria-hidden',i===n?'false':'true');});}
-function setPaused(v){paused=v;box.classList.toggle('paused',paused||!seen);btn.textContent=paused?'Seguir':'Pausar';}
-btn.addEventListener('click',function(){setPaused(!paused);});
-if(reduce){btn.hidden=true;box.classList.add('static');}
-go(0);setPaused(paused);
-if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){seen=e.isIntersecting;setPaused(paused);});},{threshold:0.4}).observe(box);}else{seen=true;setPaused(paused);}
-})();
 </script>
 <script>
 (function(){var box=document.getElementById('plazo');if(!box)return;
