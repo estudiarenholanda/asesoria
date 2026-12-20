@@ -12,7 +12,7 @@
   --color-ink: #003049; --color-ink-2: oklch(36% 0.06 235); --color-muted: oklch(46% 0.04 235);
   --color-rule: oklch(90% 0.01 235);
   --color-accent: #c1121f; --color-accent-ink: #ffffff; --color-focus: #c1121f;
-  --font-display: "Playfair Display", Georgia, serif; --font-body: "Playfair Display", Georgia, serif; --font-outlier: var(--font-body);
+  --font-display: "Playfair Display", Georgia, serif; --font-body: "Rasa", Georgia, serif; --font-sub: "Libre Franklin", system-ui, sans-serif; --font-outlier: var(--font-body);
   --radius-card: 0; --color-on-ink: #ffffff; --color-on-ink-soft: oklch(86% 0.025 235); --color-blue: var(--color-ink); --color-blue-soft: var(--color-muted); --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
   --tracking-display: -0.01em;
 }

@@ -648,3 +648,6 @@ p:not([class]), .section-lead, #por-que-nosotros .section-lead, .why p, .steps p
 .rcard-photo { aspect-ratio: 16 / 10; overflow: hidden; background: var(--color-ink); }
 .rcard-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .rcard-art { aspect-ratio: 16 / 10; }
+
+/* Fuentes: Playfair (títulos), Libre Franklin (subtítulos), Rasa (texto) */
+.lead, .section-lead { font-family: var(--font-sub); font-style: italic; font-weight: 300; }
