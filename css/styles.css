@@ -653,3 +653,5 @@ p:not([class]), .section-lead, #por-que-nosotros .section-lead, .why p, .steps p
 .lead, .section-lead { font-family: var(--font-sub); font-style: normal; font-weight: 300; }
 .city dd a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 .city dd a:hover { text-decoration-thickness: 2px; }
+/* Fichas de ciudad: todo el texto del mismo tamaño menos el título */
+.city-kind, .city-intro, .city-facts dt, .city-facts dd { font-size: var(--text-md); }
