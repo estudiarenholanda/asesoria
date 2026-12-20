@@ -649,5 +649,5 @@ p:not([class]), .section-lead, #por-que-nosotros .section-lead, .why p, .steps p
 .rcard-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .rcard-art { aspect-ratio: 16 / 10; }
 
-/* Fuentes: Playfair (títulos), Libre Franklin (subtítulos), Rasa (texto) */
+/* Fuentes: Playfair (títulos), Libre Franklin (subtítulos), Mukta Vaani (texto) */
 .lead, .section-lead { font-family: var(--font-sub); font-style: normal; font-weight: 300; }
