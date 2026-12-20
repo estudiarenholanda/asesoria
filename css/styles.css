@@ -748,7 +748,7 @@ p:not([class]), .section-lead, #por-que-nosotros .section-lead, .why p, .steps p
 .channel span { color: var(--color-on-ink-soft); }
 .book-privacy { font-size: var(--text-md); color: var(--color-muted); }
 .book-privacy a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 0.18em; }
-#servicios { padding-top: var(--space-3xl); }
+#servicios { padding-top: 0; }
 @media (max-width: 64rem) { .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); } .area h3 { font-size: 1.375rem; } }
 @media (max-width: 40rem) { .areas { grid-template-columns: minmax(0, 1fr); } .area h3 { font-size: 1.125rem; } #servicios { padding-top: var(--space-2xl); } }
 /* Precios grandes otra vez y subtítulo de paquetes como los demás subtítulos */
