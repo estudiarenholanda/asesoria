@@ -651,3 +651,5 @@ p:not([class]), .section-lead, #por-que-nosotros .section-lead, .why p, .steps p
 
 /* Fuentes: Playfair (títulos), Libre Franklin (subtítulos), Mukta Vaani (texto) */
 .lead, .section-lead { font-family: var(--font-sub); font-style: normal; font-weight: 300; }
+.city dd a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.city dd a:hover { text-decoration-thickness: 2px; }
