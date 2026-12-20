@@ -683,25 +683,6 @@ p:not([class]), .section-lead, #por-que-nosotros .section-lead, .why p, .steps p
 #por-que { padding-bottom: var(--space-xl); }
 #ciudades { padding-top: var(--space-xl); }
 
-/* Por qué nosotros: un motivo cada vez */
-.why-rot.ready .why { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; overflow: hidden; max-width: 52rem; margin-inline: auto; }
-.why-rot.ready .why li { grid-area: 1 / 1; text-align: center; border-top: 0; padding-top: 0; opacity: 0; visibility: hidden; transform: translateX(-12%); transition: transform 700ms var(--ease-out), opacity 700ms var(--ease-out), visibility 0s linear 700ms; }
-.why-rot.ready .why li.out { transform: translateX(12%); }
-.why-rot.ready .why li.on { opacity: 1; visibility: visible; transform: translateX(0); transition: transform 700ms var(--ease-out), opacity 700ms var(--ease-out), visibility 0s; }
-.why-rot.ready .why p { margin-inline: auto; }
-.why-ctr { display: flex; align-items: center; justify-content: center; gap: var(--space-md); margin-top: var(--space-xl); }
-.why-dots { display: flex; gap: var(--space-xs); }
-.why-dot { width: 3rem; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; }
-.why-dot span { display: block; width: 100%; height: 4px; background: color-mix(in oklab, var(--color-ink) 18%, transparent); background-image: linear-gradient(var(--color-accent), var(--color-accent)); background-repeat: no-repeat; background-size: 0% 100%; }
-.why-dot.done span { background-size: 100% 100%; }
-.why-dot.on span { animation: why-fill var(--dur, 9000ms) linear forwards; }
-@keyframes why-fill { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
-.why-rot.paused .why-dot.on span, .why-rot:hover .why-dot.on span, .why-rot:focus-within .why-dot.on span { animation-play-state: paused; }
-.why-rot.static .why-dot.on span { animation: none; background-size: 100% 100%; }
-.why-pause { border: 0; background: none; padding: var(--space-2xs) var(--space-xs); font: inherit; font-size: var(--text-md); color: var(--color-ink); text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
-@media (prefers-reduced-motion: reduce) { .why-rot.ready .why li { transition: none; transform: none; } }
-.why-rot.ready .why h3 { font-size: clamp(1.5rem, 1vw + 1.1rem, 2rem); }
-@media (max-width: 40rem) { .why-rot.ready .why li { text-align: left; } .why-rot.ready .why h3 { font-size: 1.25rem; } .why-ctr { justify-content: flex-start; margin-top: var(--space-lg); } .why-dot { width: 2.5rem; } }
 
 /* Cuenta atrás de plazos */
 .deadline { background: var(--color-paper-2); border-bottom: 1px solid var(--color-rule); }
@@ -712,3 +693,36 @@ p:not([class]), .section-lead, #por-que-nosotros .section-lead, .why p, .steps p
 .deadline-text .deadline-small { color: var(--color-muted); margin-top: var(--space-3xs); }
 .deadline-small a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 0.18em; }
 @media (max-width: 40rem) { .deadline-row { flex-direction: column; align-items: flex-start; gap: var(--space-2xs); padding-block: var(--space-md); } .deadline-num [data-dl-days] { font-size: 2.5rem; } }
+
+/* Por qué nosotros: lista + recuadro que va cambiando */
+.why-tabs { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl); align-items: stretch; text-align: left; }
+.why-list { display: flex; flex-direction: column; }
+.why-tab { position: relative; display: flex; align-items: baseline; gap: var(--space-sm); width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--color-rule); background: none; padding: var(--space-md) 0 var(--space-md) var(--space-lg); font: inherit; font-family: var(--font-display); font-size: clamp(1.25rem, 0.8vw + 0.95rem, 1.625rem); line-height: 1.2; color: var(--color-muted); cursor: pointer; transition: color 300ms var(--ease-out); }
+.why-tab:first-child { border-top: 1px solid var(--color-rule); }
+.why-tab:hover { color: var(--color-ink); }
+.why-tab[aria-selected="true"] { color: var(--color-ink); }
+.why-n { flex: none; font-size: 0.75em; color: var(--color-accent); font-variant-numeric: lining-nums tabular-nums; }
+.why-bar { position: absolute; left: 0; top: var(--space-sm); bottom: var(--space-sm); width: 3px; background: color-mix(in oklab, var(--color-ink) 12%, transparent); overflow: hidden; }
+.why-bar span { display: block; width: 100%; height: 100%; background: var(--color-accent); transform: scaleY(0); transform-origin: top; }
+.why-tab[aria-selected="true"] .why-bar span { animation: why-grow var(--dur, 9000ms) linear forwards; }
+@keyframes why-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.why-tabs.paused .why-bar span, .why-tabs:hover .why-bar span, .why-tabs:focus-within .why-bar span { animation-play-state: paused; }
+.why-tabs.static .why-tab[aria-selected="true"] .why-bar span { animation: none; transform: scaleY(1); }
+.why-panel { display: grid; background: var(--color-ink); color: var(--color-on-ink); padding: var(--space-2xl) var(--space-xl); }
+.why-text { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(var(--space-xs)); transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out), visibility 0s linear 500ms; }
+.why-text.on { opacity: 1; visibility: visible; transform: none; transition: opacity 500ms var(--ease-out) 150ms, transform 500ms var(--ease-out) 150ms, visibility 0s; }
+.why-text-n { font-family: var(--font-display); font-size: 3rem; line-height: 1; color: var(--color-accent); font-variant-numeric: lining-nums; }
+.why-text h3 { color: var(--color-on-ink); margin-top: var(--space-sm); font-size: clamp(1.5rem, 1vw + 1.1rem, 2rem); }
+.why-text p { color: var(--color-on-ink); margin-top: var(--space-sm); }
+.why-pause { align-self: flex-start; margin-top: var(--space-md); border: 0; background: none; padding: var(--space-2xs) 0; font: inherit; font-size: var(--text-md); color: var(--color-ink); text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .why-text, .why-text.on { transition: none; transform: none; } }
+@media (max-width: 47.99rem) {
+  .why-tabs { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+  .why-tab { padding: var(--space-xs) 0 var(--space-xs) var(--space-md); font-size: 1.125rem; }
+  .why-panel { padding: var(--space-lg) var(--space-md); }
+  .why-text-n { font-size: 2rem; }
+  .why-text h3 { font-size: 1.25rem; }
+}
+.why-text .why-text-n { color: var(--color-accent); margin-top: 0; }
+.why-text { align-self: center; }
+@media (min-width: 48rem) { .why-tabs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .why-tab { font-size: clamp(1.125rem, 0.7vw + 0.85rem, 1.5rem); } }

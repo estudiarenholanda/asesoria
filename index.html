@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Franklin:wght@300;400&family=Mukta+Vaani:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=91">
+<link rel="stylesheet" href="css/styles.css?v=93">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 30V12l6-6 6 6 6-6 6 6v18z' fill='%23669BBC' stroke='%23003049' stroke-width='2'/%3E%3Crect x='13' y='21' width='6' height='9' fill='%23C1121F'/%3E%3C/svg%3E">
 <script data-goatcounter="https://estudiarenholanda.goatcounter.com/count" async src="assets/count.js"></script>
 </head>
@@ -667,33 +667,33 @@ io.observe(box);})();
 (function(){var ul=document.querySelector('[data-rotator]');if(!ul)return;
 var items=[].slice.call(ul.children);if(items.length<2)return;
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var wrap=document.createElement('div');wrap.className='why-rot';ul.parentNode.insertBefore(wrap,ul);wrap.appendChild(ul);
-ul.setAttribute('aria-live','off');
-var ctr=document.createElement('div');ctr.className='why-ctr';
-var dots=document.createElement('div');dots.className='why-dots';
+var box=document.createElement('div');box.className='why-tabs';
+var list=document.createElement('div');list.className='why-list';list.setAttribute('role','tablist');
+var panel=document.createElement('div');panel.className='why-panel';
 var btn=document.createElement('button');btn.type='button';btn.className='why-pause';btn.textContent='Pausar';
-ctr.appendChild(dots);ctr.appendChild(btn);wrap.appendChild(ctr);
-var cur=0,paused=reduce,seen=false;
+var tabs=[],texts=[],cur=0,paused=reduce,seen=false;
 items.forEach(function(li,i){
+  var title=li.querySelector('h3').textContent,body=li.querySelector('p').innerHTML,n=('0'+(i+1)).slice(-2);
   var words=li.textContent.trim().split(/\s+/).length;
-  li.dataset.dur=Math.round(4000+words*260);
-  var d=document.createElement('button');d.type='button';d.className='why-dot';
-  d.setAttribute('aria-label','Motivo '+(i+1)+' de '+items.length+': '+li.querySelector('h3').textContent);
-  d.innerHTML='<span></span>';d.addEventListener('click',function(){go(i,true);});
-  d.firstChild.addEventListener('animationend',function(){if(i===cur)go((cur+1)%items.length,false);});
-  dots.appendChild(d);
+  var t=document.createElement('button');t.type='button';t.className='why-tab';t.id='why-t'+i;t.setAttribute('role','tab');t.setAttribute('aria-controls','why-p'+i);
+  t.innerHTML='<span class="why-bar" aria-hidden="true"><span></span></span><span class="why-n">'+n+'</span><span>'+title+'</span>';
+  t.style.setProperty('--dur',Math.round(4000+words*260)+'ms');
+  t.addEventListener('click',function(){go(i);});
+  t.querySelector('.why-bar span').addEventListener('animationend',function(){if(i===cur)go((cur+1)%items.length);});
+  var d=document.createElement('div');d.className='why-text';d.id='why-p'+i;d.setAttribute('role','tabpanel');d.setAttribute('aria-labelledby','why-t'+i);
+  d.innerHTML='<p class="why-text-n" aria-hidden="true">'+n+'</p><h3>'+title+'</h3><p>'+body+'</p>';
+  list.appendChild(t);panel.appendChild(d);tabs.push(t);texts.push(d);
 });
-var ds=[].slice.call(dots.children);
-function go(n,user){
-  var prev=cur;cur=n;
-  items.forEach(function(li,i){li.classList.toggle('on',i===n);li.classList.toggle('out',i===prev&&i!==n);li.setAttribute('aria-hidden',i===n?'false':'true');});
-  ds.forEach(function(d,i){d.classList.remove('on','done');void d.offsetWidth;if(i===n){d.classList.add('on');d.style.setProperty('--dur',items[i].dataset.dur+'ms');}else if(i<n)d.classList.add('done');d.setAttribute('aria-current',i===n?'true':'false');});
-}
-function setPaused(v){paused=v;wrap.classList.toggle('paused',paused||!seen);btn.textContent=paused?'Seguir':'Pausar';}
+list.appendChild(btn);box.appendChild(list);box.appendChild(panel);
+ul.parentNode.insertBefore(box,ul);ul.hidden=true;
+list.addEventListener('keydown',function(e){var k=e.key;if(k!=='ArrowDown'&&k!=='ArrowUp'&&k!=='ArrowRight'&&k!=='ArrowLeft')return;e.preventDefault();var n=(cur+((k==='ArrowDown'||k==='ArrowRight')?1:-1)+items.length)%items.length;go(n);tabs[n].focus();});
+function go(n){cur=n;tabs.forEach(function(t,i){var on=i===n;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;var s=t.querySelector('.why-bar span');s.style.animation='none';void s.offsetWidth;s.style.animation='';});
+  texts.forEach(function(d,i){d.classList.toggle('on',i===n);d.setAttribute('aria-hidden',i===n?'false':'true');});}
+function setPaused(v){paused=v;box.classList.toggle('paused',paused||!seen);btn.textContent=paused?'Seguir':'Pausar';}
 btn.addEventListener('click',function(){setPaused(!paused);});
-if(reduce){btn.hidden=true;wrap.classList.add('static');}
-wrap.classList.add('ready');go(0,false);setPaused(paused);
-if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){seen=e.isIntersecting;setPaused(paused);});},{threshold:0.5}).observe(wrap);}else{seen=true;setPaused(paused);}
+if(reduce){btn.hidden=true;box.classList.add('static');}
+go(0);setPaused(paused);
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){seen=e.isIntersecting;setPaused(paused);});},{threshold:0.4}).observe(box);}else{seen=true;setPaused(paused);}
 })();
 </script>
 <script>
