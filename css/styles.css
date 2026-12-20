@@ -726,3 +726,28 @@ p:not([class]), .section-lead, #por-que-nosotros .section-lead, .why p, .steps p
 .why-text .why-text-n { color: var(--color-accent); margin-top: 0; }
 .why-text { align-self: center; }
 @media (min-width: 48rem) { .why-tabs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .why-tab { font-size: clamp(1.125rem, 0.7vw + 0.85rem, 1.5rem); } }
+
+/* ¿Qué quieres estudiar? */
+.areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
+.area { background: var(--color-paper); padding: var(--space-lg); border-left: 3px solid var(--color-steel); }
+.area h3 { font-size: clamp(1.25rem, 0.8vw + 0.95rem, 1.625rem); }
+.area-ex { color: var(--color-ink-2); margin-top: var(--space-xs); }
+.area-where { margin-top: var(--space-sm); color: var(--color-ink); }
+.area-where span { font-weight: 600; }
+.area-where a, .areas-more a { color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.area-where a:hover, .areas-more a:hover { color: var(--color-accent); }
+.areas-more { margin-top: var(--space-lg); color: var(--color-ink); }
+@media (max-width: 60rem) { .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .areas { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); } .area { padding: var(--space-md); } }
+
+/* Contacto: canales y comunidad */
+.channels { margin-top: var(--space-xl); display: grid; gap: var(--space-md); }
+.channel { border-top: 1px solid color-mix(in oklab, var(--color-on-ink) 35%, transparent); padding-top: var(--space-md); display: grid; gap: var(--space-3xs); color: var(--color-on-ink); }
+.channel strong, .channel-link { font-weight: 600; color: var(--color-on-ink); }
+.channel-link { text-decoration: underline; text-underline-offset: 0.18em; }
+.channel span { color: var(--color-on-ink-soft); }
+.book-privacy { font-size: var(--text-md); color: var(--color-muted); }
+.book-privacy a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 0.18em; }
+#servicios { padding-top: var(--space-3xl); }
+@media (max-width: 64rem) { .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); } .area h3 { font-size: 1.375rem; } }
+@media (max-width: 40rem) { .areas { grid-template-columns: minmax(0, 1fr); } .area h3 { font-size: 1.125rem; } #servicios { padding-top: var(--space-2xl); } }

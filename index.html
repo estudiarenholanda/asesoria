@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Franklin:wght@300;400&family=Mukta+Vaani:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=93">
+<link rel="stylesheet" href="css/styles.css?v=95">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 30V12l6-6 6 6 6-6 6 6v18z' fill='%23669BBC' stroke='%23003049' stroke-width='2'/%3E%3Crect x='13' y='21' width='6' height='9' fill='%23C1121F'/%3E%3C/svg%3E">
 <script data-goatcounter="https://estudiarenholanda.goatcounter.com/count" async src="assets/count.js"></script>
 </head>
@@ -304,6 +304,45 @@
   </div>
 </section>
 
+<section class="section section-grey" id="estudiar">
+  <div class="container">
+    <h2>¿Qué quieres estudiar?</h2>
+    <ul class="areas">
+      <li class="area">
+        <h3>Business y economía</h3>
+        <p class="area-ex">International Business Administration, Economics, Econometrics</p>
+        <p class="area-where"><span>Dónde:</span> <a href="#ciudades" data-city="rot">Róterdam</a>, <a href="#ciudades" data-city="til">Tilburg</a>, <a href="#ciudades" data-city="ams">Ámsterdam</a>, <a href="#ciudades" data-city="gro">Groningen</a>, <a href="#ciudades" data-city="maa">Maastricht</a>, <a href="#ciudades" data-city="nij">Nijmegen</a></p>
+      </li>
+      <li class="area">
+        <h3>Psicología</h3>
+        <p class="area-ex">Psychology</p>
+        <p class="area-where"><span>Dónde:</span> <a href="#ciudades" data-city="ams">Ámsterdam</a>, <a href="#ciudades" data-city="utr">Utrecht</a>, <a href="#ciudades" data-city="lei">Leiden</a>, <a href="#ciudades" data-city="gro">Groningen</a>, <a href="#ciudades" data-city="nij">Nijmegen</a></p>
+      </li>
+      <li class="area">
+        <h3>Ingeniería y tecnología</h3>
+        <p class="area-ex">Aerospace, Mechanical Engineering, Industrial Design, Advanced Technology</p>
+        <p class="area-where"><span>Dónde:</span> <a href="#ciudades" data-city="del">Delft</a>, <a href="#ciudades" data-city="ein">Eindhoven</a>, <a href="#ciudades" data-city="ens">Enschede</a></p>
+      </li>
+      <li class="area">
+        <h3>Derecho y relaciones internacionales</h3>
+        <p class="area-ex">Law, International Relations, Political Science, European Studies</p>
+        <p class="area-where"><span>Dónde:</span> <a href="#ciudades" data-city="hay">La Haya</a>, <a href="#ciudades" data-city="lei">Leiden</a>, <a href="#ciudades" data-city="maa">Maastricht</a>, <a href="#ciudades" data-city="utr">Utrecht</a>, <a href="#ciudades" data-city="ams">Ámsterdam</a></p>
+      </li>
+      <li class="area">
+        <h3>Data e inteligencia artificial</h3>
+        <p class="area-ex">Data Science, Computer Science, Artificial Intelligence</p>
+        <p class="area-where"><span>Dónde:</span> <a href="#ciudades" data-city="til">Tilburg</a>, <a href="#ciudades" data-city="ein">Eindhoven</a>, <a href="#ciudades" data-city="del">Delft</a>, <a href="#ciudades" data-city="nij">Nijmegen</a></p>
+      </li>
+      <li class="area">
+        <h3>Medio ambiente y alimentación</h3>
+        <p class="area-ex">Environmental Sciences, Food Technology, Marine Sciences</p>
+        <p class="area-where"><span>Dónde:</span> <a href="#ciudades" data-city="wag">Wageningen</a></p>
+      </li>
+    </ul>
+    <p class="areas-more">¿No ves tu carrera? Hay muchas más, también en las hogescholen. <a href="#contactar">Te ayudamos a encontrar la tuya en la llamada</a>.</p>
+  </div>
+</section>
+
 <section class="section section-tight" id="servicios">
   <div class="container">
     <h2>En qué te ayudamos</h2>
@@ -555,6 +594,10 @@
     <div class="contact-intro">
       <h2>Reserva tu llamada gratis</h2>
       <p>Rellena el formulario y te escribimos para acordar un día. La primera llamada dura 30 minutos y es gratis.</p>
+      <ul class="channels">
+        <li class="channel" id="ch-whatsapp" hidden><a class="channel-link" id="wa-link" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a><span>Si prefieres no rellenar el formulario.</span></li>
+        <li class="channel"><strong>Comunidad de españoles</strong><span>Te añadimos a un grupo con otros españoles que se van a los Países Bajos el mismo año que tú, para resolver dudas juntos y conocer gente antes de llegar.</span></li>
+      </ul>
     </div>
     <form class="book" id="book-form">
       <fieldset class="who">
@@ -567,9 +610,19 @@
       <div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" type="text" autocomplete="given-name" required></div>
       <div class="field"><label for="f-apellidos">Apellidos</label><input id="f-apellidos" name="apellidos" type="text" autocomplete="family-name" required></div>
       <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-      <div class="field"><label for="f-mensaje">¿Qué quieres estudiar y cuándo? <span class="optional">(opcional)</span></label><textarea id="f-mensaje" name="mensaje" rows="3"></textarea></div>
+      <div class="field"><label for="f-tel">Teléfono o WhatsApp <span class="optional">(opcional)</span></label><input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="+34"></div>
+      <fieldset class="who">
+        <legend>¿Qué quieres hacer?</legend>
+        <div class="who-options">
+          <label><input type="radio" name="nivel" value="Grado" checked> Grado</label>
+          <label><input type="radio" name="nivel" value="Máster"> Máster</label>
+          <label><input type="radio" name="nivel" value="Aún no lo sé"> Aún no lo sé</label>
+        </div>
+      </fieldset>
+      <div class="field"><label for="f-mensaje">¿Qué te gustaría estudiar y cuándo empezarías? <span class="optional">(opcional)</span></label><textarea id="f-mensaje" name="mensaje" rows="3"></textarea></div>
       <button class="btn book-btn" type="submit">Enviar</button>
       <p class="book-status" id="book-status" role="status"></p>
+      <p class="book-privacy">Solo usamos tus datos para responderte. Más información en la <a href="privacidad.html">política de privacidad</a>.</p>
     </form>
   </div>
 </section>
@@ -613,7 +666,7 @@
     if (!form.reportValidity()) return;
     if (!EMAIL) { status.textContent = 'El formulario todavía no está activo.'; return; }
     var d = new FormData(form);
-    var body = 'Soy: ' + d.get('tipo') + '\nNombre: ' + d.get('nombre') + ' ' + d.get('apellidos') + '\nEmail: ' + d.get('email') + '\n\n' + (d.get('mensaje') || '');
+    var body = 'Soy: ' + d.get('tipo') + '\nNombre: ' + d.get('nombre') + ' ' + d.get('apellidos') + '\nEmail: ' + d.get('email') + '\nTeléfono o WhatsApp: ' + (d.get('telefono') || '-') + '\nQuiere hacer: ' + d.get('nivel') + '\n\n' + (d.get('mensaje') || '');
     window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Llamada gratis') + '&body=' + encodeURIComponent(body);
     status.textContent = 'Se ha abierto tu correo con el mensaje preparado. Solo tienes que enviarlo.';
   });
@@ -751,6 +804,14 @@ box.querySelector('[data-dl-unit]').textContent=days===1?'día':'días';
 box.querySelector('[data-dl-text]').textContent=next.txt;
 box.querySelector('.deadline-num').insertAdjacentText('afterbegin',days===1?'Queda ':'Quedan ');
 box.hidden=false;})();
+</script>
+<script>
+(function(){
+  // WhatsApp: poner aquí el número con prefijo y sin espacios ni +, por ejemplo '34600000000'.
+  var WHATSAPP='';
+  if(WHATSAPP){var li=document.getElementById('ch-whatsapp');document.getElementById('wa-link').href='https://wa.me/'+WHATSAPP;li.hidden=false;}
+  document.querySelectorAll('[data-city]').forEach(function(a){a.addEventListener('click',function(e){var t=document.getElementById('t-'+a.getAttribute('data-city'));if(!t)return;e.preventDefault();t.click();document.getElementById('ciudades').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});});
+})();
 </script>
 </body>
 </html>
