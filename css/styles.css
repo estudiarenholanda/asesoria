@@ -780,3 +780,22 @@ p:not([class]), .section-lead, #por-que-nosotros .section-lead, .why p, .steps p
 .intro p { color: var(--color-on-ink); max-width: none; }
 .intro p + p { margin-top: var(--space-sm); }
 @media (max-width: 40rem) { .intro { padding-block: var(--space-lg); } .intro h2 { font-size: var(--text-md); } }
+
+/* Movimiento al bajar (solo con JS y sin "reducir movimiento") */
+html { scroll-behavior: smooth; }
+.top { transition: box-shadow 400ms var(--ease-out); }
+.top.is-scrolled { box-shadow: 0 10px 30px -18px color-mix(in oklab, var(--color-ink) 45%, transparent); }
+@keyframes hero-in { from { opacity: 0; translate: 0 26px; } to { opacity: 1; translate: none; } }
+.rv-on .hero h1 { animation: hero-in 1200ms var(--ease-out) both; }
+.rv-on .hero .lead { animation: hero-in 1200ms var(--ease-out) 180ms both; }
+.rv-on .hero .actions { animation: hero-in 1200ms var(--ease-out) 340ms both; }
+.rv-on .hero .hero-note { animation: hero-in 1200ms var(--ease-out) 460ms both; }
+.rv-on .hero-text { will-change: translate, opacity; }
+.rv-on [data-rv] { opacity: 0; translate: 0 32px; transition: opacity 1000ms var(--ease-out), translate 1000ms var(--ease-out); transition-delay: var(--rv-d, 0ms); }
+.rv-on [data-rv].is-in { opacity: 1; translate: none; }
+.rv-on .rcard-photo img { scale: 1.12; transition: scale 1600ms var(--ease-out); transition-delay: var(--rv-d, 0ms); }
+.rv-on .rcard.is-in .rcard-photo img { scale: 1; }
+.rv-on .map-pt { transform-box: fill-box; transform-origin: center; scale: 0; transition: scale 700ms cubic-bezier(0.34, 1.56, 0.64, 1); transition-delay: var(--pt-d, 0ms); }
+.rv-on .city-map.is-in .map-pt { scale: 1; }
+.rv-on .map-nl { opacity: 0; transition: opacity 1400ms var(--ease-out); }
+.rv-on .city-map.is-in .map-nl { opacity: 1; }

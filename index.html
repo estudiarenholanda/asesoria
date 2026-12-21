@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Franklin:wght@300;400&family=Mukta+Vaani:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=111">
+<link rel="stylesheet" href="css/styles.css?v=112">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 30V12l6-6 6 6 6-6 6 6v18z' fill='%23669BBC' stroke='%23003049' stroke-width='2'/%3E%3Crect x='13' y='21' width='6' height='9' fill='%23C1121F'/%3E%3C/svg%3E">
 <script data-goatcounter="https://estudiarenholanda.goatcounter.com/count" async src="assets/count.js"></script>
 </head>
@@ -760,6 +760,88 @@ box.hidden=false;})();
   var WHATSAPP='';
   if(WHATSAPP){var li=document.getElementById('ch-whatsapp');document.getElementById('wa-link').href='https://wa.me/'+WHATSAPP;li.hidden=false;}
   document.querySelectorAll('[data-city]').forEach(function(a){a.addEventListener('click',function(e){var t=document.getElementById('t-'+a.getAttribute('data-city'));if(!t)return;e.preventDefault();t.click();document.getElementById('ciudades').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});});
+})();
+</script>
+<script>
+(function () {
+  // Movimiento al bajar. Nada de esto se activa si la persona tiene "reducir movimiento".
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var root = document.documentElement;
+  root.classList.add('rv-on');
+
+  // Elementos que aparecen solos
+  var singles = '.section h2, .section-lead, .intro .container > *, .unis-title, .unis-note, .reasons-note, .case-main, .stages-note, .quotes-note, .plans-head, .process-more, .deadline-row, .contact-intro, .book, .city-panels, .fotos-strip';
+  // Grupos: los hijos aparecen uno detrás de otro
+  var groups = [['.reasons-track', '.rcard'], ['.stages', '.stage'], ['.people', '.person'], ['.cases', '.case'], ['.quotes', '.quote'], ['.plans', '.plan'], ['.faq-list', 'details']];
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      if (el._rvKids) el._rvKids.forEach(function (k) { k.classList.add('is-in'); });
+      el.classList.add('is-in');
+      io.unobserve(el);
+    });
+  }, { rootMargin: '0px 0px -12% 0px' });
+
+  document.querySelectorAll(singles).forEach(function (el) {
+    if (el.closest('.hero') || el.hasAttribute('data-rv')) return;
+    el.setAttribute('data-rv', ''); io.observe(el);
+  });
+  groups.forEach(function (g) {
+    document.querySelectorAll(g[0]).forEach(function (box) {
+      var kids = Array.prototype.slice.call(box.querySelectorAll(g[1]));
+      kids.forEach(function (k, i) { k.setAttribute('data-rv', ''); k.style.setProperty('--rv-d', Math.min(i, 6) * 130 + 'ms'); });
+      box._rvKids = kids; io.observe(box);
+    });
+  });
+
+  // Mapa: el país aparece y luego los puntos, uno a uno
+  var map = document.querySelector('.city-map');
+  if (map) {
+    map.querySelectorAll('.map-pt').forEach(function (pt, i) { pt.style.setProperty('--pt-d', 400 + i * 70 + 'ms'); });
+    io.observe(map);
+  }
+
+  // Cuenta atrás: el número sube hasta los días que quedan
+  var dl = document.getElementById('plazo');
+  if (dl) {
+    var num = dl.querySelector('[data-dl-days]');
+    new IntersectionObserver(function (entries, obs) {
+      if (!entries[0].isIntersecting) return;
+      obs.disconnect();
+      var end = parseInt(num.textContent, 10); if (!(end > 0)) return;
+      var t0 = performance.now(), dur = 1400;
+      (function tick(t) {
+        var k = Math.min(1, (t - t0) / dur); k = 1 - Math.pow(1 - k, 3);
+        num.textContent = Math.round(end * k);
+        if (k < 1) requestAnimationFrame(tick);
+      })(t0);
+    }, { threshold: 0.6 }).observe(dl);
+  }
+
+  // Portada: el texto sube y se desvanece un poco al bajar; sombra en la barra de arriba
+  var top = document.querySelector('.top'), heroText = document.querySelector('.hero-text'), hero = document.querySelector('.hero');
+  var serv = document.getElementById('servicios');
+  var ticking = false;
+  function frame() {
+    ticking = false;
+    var y = window.scrollY;
+    if (top) top.classList.toggle('is-scrolled', y > 8);
+    if (heroText && hero && y < hero.offsetHeight * 1.2) {
+      heroText.style.translate = '0 ' + (y * 0.3).toFixed(1) + 'px';
+      heroText.style.opacity = Math.max(0, 1 - y / (hero.offsetHeight * 0.9)).toFixed(3);
+    }
+    if (serv) {
+      var r = serv.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < window.innerHeight) {
+        var p = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+        serv.style.backgroundPosition = 'center calc(50% + ' + (p * 80).toFixed(1) + 'px)';
+      }
+    }
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  frame();
 })();
 </script>
 </body>
