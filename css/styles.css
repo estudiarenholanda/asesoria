@@ -786,3 +786,8 @@ html { scroll-behavior: smooth; }
 .rv-on .map-nl { opacity: 0; transition: opacity 1400ms var(--ease-out); }
 .rv-on .city-map.is-in .map-nl { opacity: 1; }
 
+
+/* Logo: rueda con birrete junto al nombre */
+.brand { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.brand-logo { width: 2.25rem; height: 2.25rem; flex: none; }
+@media (max-width: 40rem) { .brand-logo { width: 1.875rem; height: 1.875rem; } }
