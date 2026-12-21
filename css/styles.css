@@ -784,7 +784,6 @@ html { scroll-behavior: smooth; }
 .rv-on .hero .lead { animation: hero-in 1200ms var(--ease-out) 180ms both; }
 .rv-on .hero .actions { animation: hero-in 1200ms var(--ease-out) 340ms both; }
 .rv-on .hero .hero-note { animation: hero-in 1200ms var(--ease-out) 460ms both; }
-.rv-on .hero-text { will-change: translate, opacity; }
 .rv-on [data-rv] { opacity: 0; translate: 0 32px; transition: opacity 1000ms var(--ease-out), translate 1000ms var(--ease-out); transition-delay: var(--rv-d, 0ms); }
 .rv-on [data-rv].is-in { opacity: 1; translate: none; }
 .rv-on .rcard-photo img { scale: 1.12; transition: scale 1600ms var(--ease-out); transition-delay: var(--rv-d, 0ms); }
@@ -794,8 +793,3 @@ html { scroll-behavior: smooth; }
 .rv-on .map-nl { opacity: 0; transition: opacity 1400ms var(--ease-out); }
 .rv-on .city-map.is-in .map-nl { opacity: 1; }
 
-/* Portada: se queda quieta y el contenido siguiente sube por encima, mientras el texto se hace pequeño */
-.rv-on .hero-stack .hero { position: sticky; top: 60px; z-index: 0; box-shadow: inset 0 0 0 100vmax rgb(0 20 35 / var(--hero-dim, 0)); }
-.rv-on .hero-stack > :not(.hero) { position: relative; z-index: 1; }
-.rv-on .hero-stack .unis { background: var(--color-paper); }
-.rv-on .hero-text { transform-origin: 50% 40%; }
