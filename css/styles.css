@@ -774,12 +774,6 @@ p:not([class]), .section-lead, #por-que-nosotros .section-lead, .why p, .steps p
 #servicios .stages-note strong { color: var(--color-on-ink); }
 #nosotros .person p { max-width: none; }
 
-/* Franja de presentación debajo de la portada */
-.intro { background: var(--color-ink); color: var(--color-on-ink); padding-block: var(--space-2xl); }
-.intro h2 { color: var(--color-on-ink); margin-bottom: var(--space-xs); font-family: var(--font-body); font-size: var(--text-md); font-weight: 600; line-height: 1.5; }
-.intro p { color: var(--color-on-ink); max-width: none; }
-.intro p + p { margin-top: var(--space-sm); }
-@media (max-width: 40rem) { .intro { padding-block: var(--space-lg); } .intro h2 { font-size: var(--text-md); } }
 
 /* Movimiento al bajar (solo con JS y sin "reducir movimiento") */
 html { scroll-behavior: smooth; }
