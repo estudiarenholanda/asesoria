@@ -911,7 +911,7 @@ class Component extends DCLogic {
       return { label, ...chip(b), toggle: () => this.setState({ [key]: b ? cur.filter((x) => x !== label) : cur.concat([label]) }) };
     });
     v.subjects = multi(['Matemáticas', 'Física', 'Química', 'Biología', 'Economía', 'Empresa', 'Historia', 'Filosofía', 'Inglés', 'Dibujo y arte', 'Dibujo técnico', 'Tecnología', 'Informática', 'Psicología', 'Lengua y literatura'], 'subj');
-    v.interests = multi(['Business (IBA)', 'Economía', 'Derecho', 'Política y RR. II.', 'Ingenierías', 'Psicología', 'Datos e IA', 'Aún no lo sé'], 'ints');
+    v.interests = multi(['Business (IBA)', 'Economía', 'Derecho', 'Política y RR. II.', 'Ingenierías', 'Psicología', 'Datos e IA', 'Arquitectura', 'Aún no lo sé'], 'ints');
     v.ctypes = ['Gran ciudad', 'Ciudad universitaria', 'Aún no lo sé'].map((label) => ({ label, ...chip(s.ctype === label), pick: () => this.setState({ ctype: label }) }));
     v.asignaturasVal = s.subj.join(', ');
     v.areasVal = s.ints.join(', ');
