@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/muytranquilo.css?v=5">
+<link rel="stylesheet" href="css/muytranquilo.css?v=6">
 <link rel="icon" href="assets/favicon-bici.svg?v=1" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <script data-goatcounter="https://estudiarenholanda.goatcounter.com/count" async src="assets/count.js"></script>
@@ -305,19 +305,18 @@
 </div>
 <div style="margin-top: 72px">
 <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 500; font-size: 28px">Cómo funciona</h3>
-<div style="position: relative; display: flex; flex-wrap: wrap; gap: 28px 32px; margin-top: 52px; padding-top: 28px; border-top: 1px solid #DCE3EA">
+<div id="pasos" class="pasos {{pasosOn}}" style="position: relative; display: flex; flex-wrap: wrap; gap: 28px 32px; margin-top: 28px; padding-top: 28px; border-top: 1px solid #DCE3EA">
 <div class="stepline" aria-hidden="true"></div>
-<div class="ride" aria-hidden="true"><svg aria-hidden="true" width="46" height="29" viewBox="0 0 64 40" fill="none" stroke="#0B2A42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none; display: block; overflow: visible"><g class="wh"><circle cx="14" cy="27" r="10"></circle><path d="M23.00 27.00 L5.00 27.00" stroke-width="1.1"></path><path d="M20.36 33.36 L7.64 20.64" stroke-width="1.1"></path><path d="M14.00 36.00 L14.00 18.00" stroke-width="1.1"></path><path d="M7.64 33.36 L20.36 20.64" stroke-width="1.1"></path></g><g class="wh"><circle cx="50" cy="27" r="10"></circle><path d="M59.00 27.00 L41.00 27.00" stroke-width="1.1"></path><path d="M56.36 33.36 L43.64 20.64" stroke-width="1.1"></path><path d="M50.00 36.00 L50.00 18.00" stroke-width="1.1"></path><path d="M43.64 33.36 L56.36 20.64" stroke-width="1.1"></path></g><path d="M14 27 L29 27 L45.5 14.5 L23.5 14.5 L14 27"></path><path d="M29 27 L22.5 10"></path><path d="M50 27 L44.5 8 L49.5 6.5"></path><path d="M19 9.5 H26" stroke="#C8102E" stroke-width="3.4"></path><g class="crank"><circle cx="29" cy="27" r="5" stroke="none"></circle><path d="M25.5 30.5 L32.5 23.5" stroke-width="2"></path><circle cx="29" cy="27" r="2.2" fill="#0B2A42" stroke="none"></circle></g></svg></div>
-<div class="rv" style="flex: 1 1 220px; min-width: 0; display: flex; gap: 16px; align-items: flex-start">
+<div class="paso" style="--i: 0; flex: 1 1 220px; min-width: 0; display: flex; gap: 16px; align-items: flex-start">
 <div style="flex: none; width: 46px; height: 46px; border-radius: 50%; background: #0B2A42; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Source Serif 4', Georgia, serif; font-size: 21px">1</div>
 <div><h4 style="margin: 4px 0 4px; font-size: 17px; font-weight: 600">Nos escribes</h4><p style="margin: 0; color: #4A5C6D; font-size: 15px">Desde el formulario, por email o por WhatsApp.</p></div>
-</div><div class="rv" style="flex: 1 1 220px; min-width: 0; display: flex; gap: 16px; align-items: flex-start">
+</div><div class="paso" style="--i: 1; flex: 1 1 220px; min-width: 0; display: flex; gap: 16px; align-items: flex-start">
 <div style="flex: none; width: 46px; height: 46px; border-radius: 50%; background: #0B2A42; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Source Serif 4', Georgia, serif; font-size: 21px">2</div>
 <div><h4 style="margin: 4px 0 4px; font-size: 17px; font-weight: 600">Llamada gratis</h4><p style="margin: 0; color: #4A5C6D; font-size: 15px">20 minutos para conocer tu caso, con tus padres si quieren.</p></div>
-</div><div class="rv" style="flex: 1 1 220px; min-width: 0; display: flex; gap: 16px; align-items: flex-start">
+</div><div class="paso" style="--i: 2; flex: 1 1 220px; min-width: 0; display: flex; gap: 16px; align-items: flex-start">
 <div style="flex: none; width: 46px; height: 46px; border-radius: 50%; background: #0B2A42; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Source Serif 4', Georgia, serif; font-size: 21px">3</div>
 <div><h4 style="margin: 4px 0 4px; font-size: 17px; font-weight: 600">Eliges plan</h4><p style="margin: 0; color: #4A5C6D; font-size: 15px">Básico o Completo, sin compromiso hasta que decidas.</p></div>
-</div><div class="rv" style="flex: 1 1 220px; min-width: 0; display: flex; gap: 16px; align-items: flex-start">
+</div><div class="paso" style="--i: 3; flex: 1 1 220px; min-width: 0; display: flex; gap: 16px; align-items: flex-start">
 <div style="flex: none; width: 46px; height: 46px; border-radius: 50%; background: #0B2A42; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Source Serif 4', Georgia, serif; font-size: 21px">4</div>
 <div><h4 style="margin: 4px 0 4px; font-size: 17px; font-weight: 600">Empezamos</h4><p style="margin: 0; color: #4A5C6D; font-size: 15px">Te mandamos tu calendario y nos ponemos con el primer paso.</p></div>
 </div>
@@ -711,10 +710,10 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { post: false, why: 0, city: 0, sys: 'wo', day: 0, area: 0, filt: 'all', faq: -1, mode: 'guia', role: 'est', sent: false, modal: false, other: false, lvl: 'gr', page: 'home', slide: 0, subj: [], ints: [], ctype: '', mapIn: false, sec: '', menu: false };
+    this.state = { post: false, why: 0, city: 0, sys: 'wo', day: 0, area: 0, filt: 'all', faq: -1, mode: 'guia', role: 'est', sent: false, modal: false, other: false, lvl: 'gr', page: 'home', slide: 0, subj: [], ints: [], ctype: '', mapIn: false, sec: '', menu: false, pasosIn: false };
     this.jump = null;
   }
-  componentDidMount() { this.watchMap(); this.watchSpy(); }
+  componentDidMount() { this.watchMap(); this.watchSpy(); this.watchPasos(); }
   componentWillUnmount() { if (this.io) this.io.disconnect(); if (this.onSpy) { window.removeEventListener('scroll', this.onSpy); window.removeEventListener('resize', this.onSpy); } }
   watchMap() {
     if (this.state.mapIn) return;
@@ -729,6 +728,22 @@ class Component extends DCLogic {
       }, { threshold: 0.35 });
       this.io.observe(el);
     } catch (e) { this.setState({ mapIn: true }); }
+  }
+  watchPasos() {
+    // Los pasos de "Cómo funciona" aparecen uno a uno al llegar a ellos.
+    if (this.state.pasosIn) return;
+    try {
+      const el = document.getElementById('pasos');
+      if (!el || el === this.pasosEl) return;
+      const quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (quieto || !('IntersectionObserver' in window)) { this.setState({ pasosIn: true }); return; }
+      if (this.ioPasos) this.ioPasos.disconnect();
+      this.pasosEl = el;
+      this.ioPasos = new IntersectionObserver((entries) => {
+        if (entries.some((en) => en.isIntersecting)) { this.ioPasos.disconnect(); this.setState({ pasosIn: true }); }
+      }, { threshold: 0.4 });
+      this.ioPasos.observe(el);
+    } catch (e) { this.setState({ pasosIn: true }); }
   }
   watchSpy() {
     // Marks in the top menu the home section being read (the one crossing 30% of the screen height).
@@ -759,6 +774,7 @@ class Component extends DCLogic {
     } catch (e) {}
   }
   componentDidUpdate() {
+    this.watchPasos();
     this.watchMap();
     this.watchSpy();
     if (!this.jump) return;
@@ -862,6 +878,7 @@ class Component extends DCLogic {
       v['t' + i] = () => this.setState({ faq: open ? -1 : i });
     });
     v.fotos = [{ src: 'assets/vida-1.jpg', alt: 'Calle de Utrecht con gente paseando en un día de sol' }, { src: 'assets/nl-koningsdag.jpg', alt: 'Calle de Ámsterdam llena de gente vestida de naranja el Día del Rey' }, { src: 'assets/vida-8.jpg', alt: 'Dos estudiantes cruzando un campo de deporte rodeado de árboles' }, { src: 'assets/vida-2.jpg', alt: 'Pantalán junto al agua en Ámsterdam, con gente sentada al sol' }, { src: 'assets/vida-9.jpg', alt: 'Amigos en un karaoke por la noche' }, { src: 'assets/nl-casas.jpg', alt: 'Casas antiguas de ladrillo con contraventanas rojas y bicicletas aparcadas' }, { src: 'assets/vida-3.jpg', alt: 'Avenida con árboles de otoño y bicicletas' }, { src: 'assets/vida-10.jpg', alt: 'Estudiantes en una barbacoa junto a su residencia' }, { src: 'assets/vida-4.jpg', alt: 'Calle junto a un canal de Ámsterdam en primavera' }, { src: 'assets/nl-canal.jpg', alt: 'Fachadas de Ámsterdam reflejadas en un canal' }, { src: 'assets/vida-11.jpg', alt: 'Calle con casas de ladrillo y coches cubiertos de nieve' }, { src: 'assets/vida-5.jpg', alt: 'Estudiantes tumbados en la hierba junto a un canal' }, { src: 'assets/vida-6.jpg', alt: 'Amigos celebrando el Día del Rey vestidos de naranja' }, { src: 'assets/nl-bandera.jpg', alt: 'Bandera holandesa en una casa de madera, con una bicicleta apoyada' }, { src: 'assets/vida-7.jpg', alt: 'Estudiantes en bici por una calle de ladrillo' }];
+    v.pasosOn = s.pasosIn ? 'on' : '';
     v.menu = s.menu; v.noMenu = !s.menu; v.menuExp = s.menu ? 'true' : 'false'; v.menuLabel = s.menu ? 'Cerrar menú' : 'Abrir menú';
     v.toggleMenu = () => this.setState({ menu: !this.state.menu });
     v.closeMenu = () => { if (this.state.menu) this.setState({ menu: false }); };
